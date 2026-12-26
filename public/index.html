@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#3B2CC9">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Onze">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Onze</title>
+<meta name="claude:search" content="Prototype cliquable d'un CRM pour commerçants qui personnalise les newsletters selon la date de naissance de chaque client. Une page de présentation indépendante, et un espace commerçant en quatre onglets : Mes campagnes (objectifs, agent IA, messages, historique), Mes clients (fichier clients et collecte), Résultats et Réglages (configuration de départ). Elle s'ouvre sur une page de présentation, une page qui explique la numérologie avec prudence et décrit les douze profils et les cycles (année, mois et jour personnels) avec un mini-calculateur avec tarifs et questions fréquentes, puis une démo guidée où l'on choisit son métier (boutique, artisan, beauté, immobilier, coach, gîte, commerce). Les profils peuvent s'afficher en vocabulaire numérologique ou en styles de communication, et les contacts sont aussi classés par comportement d'achat. Un écran Collecte propose des idées par métier pour récolter des emails (QR code, carte de fidélité, avis, jeu concours) et génère une affiche avec QR code et le formulaire client. Un onglet Agent IA permet de discuter avec un assistant qui connaît l'activité et propose des campagnes prêtes à envoyer. Après le métier, on coche ses outils (SMS, newsletter, fiches produits, devis, rappels). On y voit un écran pour connecter sa boutique en ligne (Shopify, Wix, WooCommerce), un tableau de bord, une liste de contacts, un éditeur qui réécrit un même mail en douze versions, un formulaire de collecte email et anniversaire et un calendrier d'envois automatiques. Identité violette nuit, lilas et corail avec une page de charte graphique (logo, couleurs, typographies, ton).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--nuit:#16123A;--lilas:#C6F432;--corail:#FF4FA3;--lait:#EEF0FF;--bg:light-dark(#EEF0FF,#0E0C24);--panel:light-dark(#FFFFFF,#16123A);--line:light-dark(#D3D6F2,#2C2A6E);--ink:light-dark(#16123A,#F4F5FF);--soft:light-dark(#4A4570,#BCC0E8);--rose:#FF4FA3;--dusk:light-dark(#3B2CC9,#C6F432)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,sans-serif;margin:0;line-height:1.15}
+.title,.hero h1,.band>h2,.kpi .n,.big,.price .n,.calc .res,.ev .dt,.pc .nb{font-family:'Archivo Black',Inter,sans-serif}
+button,input,textarea,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.stk{display:inline-block;transform:rotate(-8deg);background:#FF4FA3;color:#fff;font-family:Inter,sans-serif;font-weight:600;font-size:.42em;line-height:1;padding:.3em .6em;border-radius:99px;vertical-align:middle;margin-left:.35em;letter-spacing:0;white-space:nowrap}
+.card{border:1.5px solid light-dark(#16123A,#3A3780)!important}.logo{letter-spacing:.01em!important;font-weight:400!important}.title{letter-spacing:-.02em!important;font-weight:400!important}
+
+/* ===== appli animée ===== */
+nav{position:relative}
+nav .ind{position:absolute;left:0;top:0;border-radius:12px;background:light-dark(#E0E3FF,#2C2A6E);transition:transform .38s cubic-bezier(.3,1.4,.5,1),width .3s,height .3s,opacity .2s;pointer-events:none;z-index:0}
+nav button{position:relative;z-index:1;background:transparent!important;transition:color .25s,transform .15s}
+nav button:active{transform:scale(.92)}
+nav button.pop .ic{animation:icPop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes icPop{0%{transform:scale(1)}40%{transform:scale(1.3) rotate(-8deg)}100%{transform:scale(1)}}
+main>section.anim{animation:secIn .42s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--si,0)*60ms)}
+main>section.anim .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*45ms + var(--si,0)*60ms + 60ms)}
+@keyframes secIn{from{opacity:0;transform:translateX(var(--dx,0)) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+.btn,button.go,.chip,.card button{transition:transform .15s,box-shadow .2s,background .2s}
+.btn:active,button.go:active,.chip:active{transform:scale(.95)}
+@media(hover:hover){main .card{transition:transform .25s,box-shadow .25s}main .card:hover{transform:translateY(-3px);box-shadow:4px 6px 0 light-dark(#16123A,#3A3780)}}
+#v-bord .fill{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.logo .stk{animation:wig 5s ease-in-out 1.6s infinite;transform-origin:center}
+@keyframes wig{0%,88%,100%{transform:rotate(-8deg)}91%{transform:rotate(6deg) scale(1.08)}94%{transform:rotate(-12deg)}97%{transform:rotate(-6deg)}}
+#splash{position:fixed;inset:0;z-index:100;background:#3B2CC9;display:grid;place-items:center;transition:opacity .45s,visibility .45s}
+#splash.out{opacity:0;visibility:hidden}
+#splash .w{font-family:'Archivo Black',Inter,sans-serif;font-size:56px;color:#fff;letter-spacing:.01em;display:flex;align-items:center}
+#splash .w span{display:inline-block;animation:letIn .5s cubic-bezier(.3,1.5,.5,1) both}
+#splash .w span:nth-child(2){animation-delay:.07s}#splash .w span:nth-child(3){animation-delay:.14s}#splash .w span:nth-child(4){animation-delay:.21s}
+#splash .stk{font-size:20px;margin-left:14px;animation:stkIn .55s cubic-bezier(.3,1.8,.5,1) .45s both}
+#splash p{position:absolute;bottom:calc(48px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;color:#E6E8FF;font-size:15px;margin:0;animation:letIn .5s .6s both}
+@keyframes letIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes stkIn{from{opacity:0;transform:rotate(-40deg) scale(0)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== sous-onglets ===== */
+.subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:4px 2px 6px;-webkit-overflow-scrolling:touch}
+.subnav::-webkit-scrollbar{display:none}
+.subnav[hidden]{display:none}
+.subnav button{flex:none;border:1.5px solid light-dark(#16123A,#3A3780);background:light-dark(#fff,#1D1A4F);color:var(--ink);border-radius:99px;padding:9px 16px;min-height:42px;font:500 15px Inter,sans-serif;cursor:pointer;transition:background .2s,color .2s,transform .15s}
+.subnav button:active{transform:scale(.95)}
+.subnav button[aria-selected=true]{background:#16123A;color:#fff;border-color:#16123A}
+@media (prefers-color-scheme:dark){.subnav button[aria-selected=true]{background:#C6F432;color:#16123A;border-color:#C6F432}}
+main.app>section{border-top:0!important;margin-top:0!important;padding-top:0!important}
+main.app>section:not([hidden])~section:not([hidden]){margin-top:44px!important}
+
+.onze-eq{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 14px Inter,sans-serif;margin:0 0 12px}
+.onze-eq b{display:inline-block;border-radius:99px;padding:4px 10px;font-weight:600}
+.onze-eq .p11{background:#3B2CC9;color:#fff}.onze-eq .p1{background:#C6F432;color:#16123A}.onze-eq .p12{background:#FF4FA3;color:#16123A}
+</style>
+</head>
+<body>
+<div id="splash" aria-hidden="true"><div class="w"><span>O</span><span>N</span><span>Z</span><span>E</span></div><p>11 profils + 1 version neutre<br>= 12 façons de dire votre message</p></div>
+
+<style>
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{max-width:1240px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{font-family:'Archivo Black',Inter,sans-serif;font-weight:600;font-size:28px;line-height:1;letter-spacing:-.01em;color:var(--ink)}
+.logo i,.lg i{font-style:normal;color:#FF4FA3}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav button{flex:none;background:none;border:0;padding:10px 12px;min-height:44px;border-radius:10px;color:var(--soft);white-space:nowrap}
+nav .go{background:var(--rose);color:#16123A;font-weight:600}
+nav .lnk{margin-left:auto;font-size:14px}
+nav button[aria-current=page]{background:light-dark(#E0E3FF,#2C2A6E);color:var(--ink);font-weight:500}
+@media(max-width:700px){.demo{display:none}nav{order:3;flex-basis:100%}}
+.demo{font-size:13px;color:var(--dusk)}
+header{padding-top:env(safe-area-inset-top)}
+nav .ic{display:none}nav .ts{display:none}
+.presL{display:none;margin-left:auto;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 12px;min-height:36px;font-size:13px;color:var(--soft)}
+@media(max-width:700px){
+ body.inapp .demo{display:none}
+ body.inapp .presL{display:inline-block}
+ body.inapp nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:var(--panel);border-top:1px solid var(--line);box-shadow:0 -6px 20px light-dark(#20123A14,#0006);overflow:visible}
+ body.inapp nav .lnk{display:none}
+ body.inapp nav button{display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:54px;font-size:11.5px;line-height:1.15;white-space:normal;text-align:center;border-radius:12px}
+ body.inapp nav .ic{display:block;width:22px;height:22px}
+ body.inapp nav .tl{display:none}body.inapp nav .ts{display:block}
+ body.inapp nav button[aria-current=page]{color:var(--ink)}
+ body.inapp nav button[aria-current=page] .ic{color:var(--rose)}
+ body.inapp main{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ body.inapp .bar{flex-wrap:nowrap}
+ body.inapp .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}body.inapp .kpi{padding:14px}body.inapp .kpi .n{font-size:26px}
+}
+</style>
+<header>
+  <div class="bar">
+    <div class="logo" aria-label="Onze">ONZE</div>
+    <nav id="nav"></nav>
+    <span class="demo" id="demoL">Démo · entreprise fictive</span>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:24px 16px 64px}
+section[hidden]{display:none}
+main.app{counter-reset:st}
+main.app>section:not([hidden]){counter-increment:st;scroll-margin-top:80px}
+main.app:not(.tab-reglages)>section>.title::before{display:none}
+main.app>section:not([hidden])~section:not([hidden]){margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
+main.app>section>.title::before{content:counter(st);display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.4em;border-radius:50%;background:var(--rose);color:#16123A;font-size:.7em;vertical-align:.12em}
+#v-shop .title::after{content:" (facultatif)";font-size:.45em;color:var(--soft);font-family:Inter,sans-serif;font-weight:400;letter-spacing:0}
+.title{font-size:clamp(28px,5.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-bottom:10px}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px light-dark(#20123A0d,#0000)}
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.kpi .n{font-family:'Archivo Black',Inter,sans-serif;font-weight:500;font-size:44px;letter-spacing:-.04em;line-height:1}
+.kpi .l{color:var(--soft);font-size:14px}
+.kpi .d{color:var(--rose);font-size:14px;margin-top:6px}
+.rows{display:grid;gap:8px;margin-top:12px}
+.row{display:grid;grid-template-columns:44px minmax(0,1fr) 40px;align-items:center;gap:10px;font-size:14px}
+.track{height:14px;background:var(--line);border-radius:7px;overflow:hidden}
+.fill{height:100%;background:var(--dusk);border-radius:7px}
+.fill.top{background:var(--rose)}
+.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));margin-top:16px}
+h2{font-size:22px;font-weight:500;margin-bottom:4px}
+.muted{color:var(--soft);font-size:14px}
+</style>
+<main>
+<style>
+.herowrap{background:var(--nuit);color:#F4F5FF;margin:-24px calc(50% - 50vw) 0;padding:40px max(16px,calc(50vw - 604px)) 48px;position:relative;overflow:hidden}
+.herowrap::before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;border:1px solid #C9B6FF33;box-shadow:0 0 0 60px #C9B6FF0d,0 0 0 120px #C9B6FF08}
+.hero{position:relative;display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));align-items:center}
+.hero .btn.ghost{color:#F4F5FF;border-color:#C9B6FF66}
+.hero h1{font-size:clamp(32px,6.4vw,54px);font-weight:500;letter-spacing:-.04em;line-height:1.04}
+.hero h1 em{font-style:normal;color:var(--lilas)}
+.hero p{color:#C7CAEE;font-size:18px;max-width:52ch}
+.stackp{position:relative;height:440px;max-width:420px;width:100%;margin:auto}
+.mail{position:absolute;width:78%;background:#fff;color:#2a1d2e;border-radius:18px;padding:16px 18px;box-shadow:0 18px 40px #0007;font-size:14px;line-height:1.45}
+.mail .fr{font-size:12px;color:#7d6c84}
+.mail .ob{font-weight:600;margin:4px 0 8px;font-size:15px}
+.mail .tg{position:absolute;top:-12px;right:14px;background:var(--rose);color:#16123A;font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px}
+.band{border-top:1px solid var(--line);padding:40px 0}
+.band h2{font-size:clamp(24px,4vw,34px);font-weight:500;letter-spacing:-.03em;margin-bottom:12px}
+.band .card h2,.band .three h2{font-family:Inter,sans-serif;font-size:19px;font-weight:600;letter-spacing:0}
+.three{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+.big{font-family:'Archivo Black',Inter,sans-serif;font-weight:500;font-size:52px;line-height:1;color:var(--rose)}
+.honest{background:var(--panel);border-left:4px solid var(--rose);border-radius:0 16px 16px 0;padding:24px;font-size:19px;max-width:760px}
+.honest p{margin:0 0 10px}
+.prices{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:20px}
+.price .n{font-family:'Archivo Black',Inter,sans-serif;font-size:40px;font-weight:300}
+.price ul{padding-left:18px;color:var(--soft);font-size:14px;margin:10px 0 0}
+.price.hl{border-color:var(--rose)}
+details{border-bottom:1px solid var(--line);padding:14px 0}
+summary{cursor:pointer;font-weight:500;min-height:28px}
+details p{color:var(--soft);margin:8px 0 0}
+</style>
+<style>
+.guide[hidden]{display:none!important}
+.guide{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:24px;font-size:14px}
+.guide span{padding:6px 10px;border-radius:99px;color:var(--soft)}
+.guide span.cur{background:var(--rose);color:#16123A;font-weight:600}
+.guide span.done{color:var(--ink)}
+.guide .btn{margin-left:auto;padding:8px 14px;font-size:14px}
+</style>
+<div class="guide" id="guide" hidden></div>
+
+<section id="v-bord">
+  <h1 class="title" id="bordTitle">Bonjour</h1>
+  <p class="lead">Chaque client reçoit une version de vos messages écrite pour son profil. Il ne voit jamais de nombre : seulement un mail qui lui parle.</p>
+  <div class="grid kpis" id="kpis"></div>
+  <div class="grid two">
+    <div class="card">
+      <h2>Répartition des profils</h2>
+      <p class="muted">Calculée en coulisses à partir de la date d'anniversaire.</p>
+      <div class="vm"></div>
+      <div class="rows" id="dist"></div>
+    </div>
+    <div class="card">
+      <h2>Dernier envoi : test A/B</h2>
+      <p class="muted">Soldes d'hiver, 18 décembre · 90 % versions personnalisées, 10 % version classique.</p>
+      <div class="rows" id="ab"></div>
+      <p class="muted" style="margin-top:14px">Résultats simulés pour le prototype.</p>
+    </div>
+    <div class="card">
+      <h2>Comportement d'achat</h2>
+      <p class="muted">Calculé à partir de l'historique des commandes : nombre d'achats, dernier passage, panier moyen.</p>
+      <div class="rows" id="segd"></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tools input,.tools select{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+.tools input{flex:1 1 220px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;color:var(--soft);font-weight:500;font-size:13px;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.pill{display:inline-block;min-width:32px;text-align:center;padding:2px 8px;border-radius:99px;background:light-dark(#E0E3FF,#2C2A6E);color:light-dark(#3B2CC9,#DCDFFF);font-weight:600;font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}.seg button{background:none;border:0;color:var(--soft);padding:8px 14px;min-height:40px;font-size:14px}.seg button[aria-pressed=true]{background:var(--rose);color:#16123A;font-weight:600}
+.pill.none{background:none;border:1px dashed var(--dusk);color:var(--soft);font-weight:400}
+.hint{color:var(--soft);font-size:13px}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--soft);font-size:13px}.stack td:empty{display:none}}
+</style>
+<section id="v-contacts" hidden>
+  <h1 class="title">Vos clients</h1>
+  <p class="lead">Le profil n'est visible que par vous. Il sert à choisir la version de chaque message et le ton à adopter en boutique.</p>
+  <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px;border-color:var(--rose)"><div style="flex:1 1 260px"><b>Vous démarrez sans fichier clients ?</b><div class="muted">Pas de problème : QR code en caisse, carte de fidélité, avis… On vous aide à récolter vos premiers contacts.</div></div><button class="btn" type="button" data-go="collecte">Je construis mon fichier</button></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Rechercher un nom ou un email" aria-label="Rechercher">
+    <select id="fp" aria-label="Filtrer par profil"></select>
+    <select id="fs" aria-label="Filtrer par comportement"></select>
+  </div>
+  <div class="vm" style="margin-bottom:12px"></div>
+  <div class="card" style="padding:8px 12px">
+    <table class="stack"><thead><tr><th>Nom</th><th>Email</th><th>Anniversaire</th><th>Profil</th><th>Comportement</th><th>En ce moment</th><th id="tbTalk">Comment lui parler</th></tr></thead><tbody id="tb"></tbody></table>
+  </div>
+</section>
+
+<style>
+.compose{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+label{display:block;font-size:14px;color:var(--soft);margin:14px 0 6px}
+.field{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px}
+textarea.field{min-height:150px;resize:vertical}
+.btn{background:var(--rose);color:#16123A;border:0;border-radius:12px;padding:12px 20px;min-height:44px;font-weight:600}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:wait}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.vers{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ver{flex:0 0 min(86%,340px);scroll-snap-align:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
+.ver h3{font-size:15px;font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.ver .who{color:var(--soft);font-size:13px;margin:2px 0 10px}
+.ver input,.ver textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px;font-size:15px}
+.ver textarea{min-height:170px;margin-top:8px;resize:vertical}
+.em{background:#fff;color:#2a1d2e;border-radius:12px;padding:14px;font-size:14px;line-height:1.5;min-height:240px}
+.em .fr{font-size:12px;color:#7d6c84}
+.em .ob{font-weight:600;font-size:15px;margin:4px 0 10px;padding-bottom:10px;border-bottom:1px solid #eee4f0}
+.ver details{border:0;padding:10px 0 0}
+.ver summary{font-size:14px;color:var(--rose)}
+.status{font-size:14px;color:var(--soft)}
+.toast{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--panel);border:1px solid var(--rose)}
+</style>
+<style>
+.ag{display:grid;gap:16px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+@media(max-width:860px){.ag{grid-template-columns:minmax(0,1fr)}}
+.chat{display:flex;flex-direction:column;min-height:520px}
+.msgs{flex:1;display:flex;flex-direction:column;gap:12px;overflow-y:auto;max-height:62vh;padding:4px 2px 12px}
+.bub{max-width:88%;padding:12px 14px;border-radius:16px;white-space:pre-wrap;font-size:15px}
+.bub.me{align-self:flex-end;background:var(--rose);color:#16123A;border-bottom-right-radius:4px}
+.bub.ai{align-self:flex-start;background:var(--bg);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bub.ai .who{font-size:12px;color:var(--dusk);margin-bottom:4px;font-weight:600}
+.camp{background:var(--panel);border:1px solid var(--rose);border-radius:14px;padding:14px;margin-top:10px;white-space:normal}
+.camp .meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.camp .tx{background:#fff;color:#2a1d2e;border-radius:10px;padding:12px;font-size:14px;white-space:pre-wrap;margin:8px 0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}
+.chip{flex:none;background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:8px 14px;font-size:14px;min-height:40px}
+.chip:hover{border-color:var(--rose);color:var(--ink)}
+.ask{display:flex;gap:8px;align-items:flex-end}
+.ask textarea{flex:1;min-height:52px;max-height:160px;resize:vertical}
+.idea{display:block;width:100%;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;color:var(--ink)}
+.idea:hover{border-color:var(--rose)}
+.idea b{display:block;font-weight:600}
+.dots::after{content:'…';animation:dd 1s steps(3) infinite}
+@keyframes dd{0%{content:'.'}50%{content:'..'}100%{content:'…'}}
+</style>
+<style>
+.pbs{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.pb{display:flex;flex-direction:column;gap:8px}
+.pb h3{font-size:18px;font-weight:600}
+.pb .gain{font-size:13px;color:var(--dusk);font-weight:600}
+.pb.on{border-color:var(--rose);box-shadow:0 0 0 2px var(--rose) inset}
+.pbf{display:grid;gap:10px;margin-top:6px}
+.pbf label{margin:0}
+.ap{display:grid;gap:10px;margin-top:10px}
+.apr{display:flex;gap:14px;align-items:flex-start;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.apr b{display:block}
+.sw{position:relative;flex:none;width:52px;height:30px;border-radius:99px;background:var(--line);border:0;cursor:pointer}
+.sw::after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+.sw[aria-checked=true]{background:var(--rose)}.sw[aria-checked=true]::after{left:26px}
+</style>
+<section id="v-objectifs" hidden>
+  <h1 class="title">Que voulez-vous faire aujourd'hui ?</h1>
+  <p class="lead">Choisissez un objectif, remplissez deux ou trois champs, et l'agent IA prépare la campagne complète : le message, les clients à toucher, le canal et le bon moment.</p>
+  <div class="pbs" id="pbs"></div>
+  <div class="card" style="margin-top:24px">
+    <h2>Pilote automatique</h2>
+    <p class="muted">Ces messages partent tout seuls, au bon moment, dans le ton de chaque client. Vous les activez une fois et vous n'y pensez plus.</p>
+    <div class="ap" id="ap"></div>
+  </div>
+</section>
+
+<section id="v-agent" hidden>
+  <h1 class="title">Votre agent IA</h1>
+  <p class="lead">Il connaît votre activité, vos produits et vos clients. Dites-lui ce que vous voulez vendre ou annoncer, comme vous le diriez à un collègue : il vous prépare la campagne complète.</p>
+  <div class="ag">
+    <div class="card chat">
+      <div class="msgs" id="msgs" aria-live="polite"></div>
+      <div class="chips" id="chips"></div>
+      <form class="ask" id="askF">
+        <textarea class="field" id="askT" placeholder="Ex. : j'ai trop d'hortensias, fais-moi une campagne SMS pour tous mes clients" aria-label="Votre demande"></textarea>
+        <button class="btn" type="submit" id="askB">Envoyer</button>
+      </form>
+      <p class="hint" id="agMode" style="margin:8px 0 0"></p>
+    </div>
+    <div class="grid" style="align-content:start">
+      <div class="card">
+        <h2>Ses idées pour vous</h2>
+        <p class="muted">Repérées dans vos clients et le calendrier. Touchez une idée pour la lancer.</p>
+        <div id="ideas"></div>
+      </div>
+      <div class="card">
+        <h2>Ce qu'il sait de votre activité</h2>
+        <p class="muted">Modifiez ce texte : produits, prix, stock, ton… Plus il en sait, plus ses campagnes sont justes.</p>
+        <textarea class="field" id="act" style="min-height:170px"></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-news" hidden>
+  <h1 class="title">Un message, douze versions</h1>
+  <p class="onze-eq"><b class="p11">11 profils</b>+<b class="p1">1 version neutre</b>=<b class="p12">12 messages</b></p>
+  <p class="lead">Écrivez votre message une seule fois : mail, devis, rappel, SMS… Onze le réécrit pour les 11 profils, plus une version neutre pour les clients sans date de naissance. Les faits et les prix ne bougent pas, seuls l'accroche et le ton changent.</p>
+  <div class="grid compose">
+    <form class="card" id="cform">
+      <h2>Votre message</h2>
+      <label for="mtype">Type de message</label>
+      <select class="field" id="mtype"></select>
+      <label for="subj">Objet</label>
+      <input class="field" id="subj" value="Soldes d'hiver : -20 % sur les bougies">
+      <label for="body">Texte</label>
+      <textarea class="field" id="body">Bonjour,
+
+Nos bougies d'hiver passent à -20 % jusqu'à dimanche. Cire de soja, mèche en coton, 50 heures de combustion. Trois senteurs : sapin, cannelle-orange et bois fumé.
+
+À très vite en boutique ou sur le site.</textarea>
+      <label for="tone">Ton de la marque</label>
+      <select class="field" id="tone"><option>Chaleureux, vouvoiement</option><option>Complice, tutoiement</option><option>Élégant, sobre</option></select>
+      <div class="actions">
+        <button class="btn" id="gen" type="submit">Générer les 12 versions</button>
+        <span class="status" id="gstat"></span>
+      </div>
+    </form>
+    <div class="card">
+      <h2>Avant d'envoyer</h2>
+      <label for="tgt">Qui reçoit ce message ?</label>
+      <select class="field" id="tgt"></select>
+      <p class="muted">Destinataires : <b id="nAll"></b> contacts, dont <b id="nNo"></b> sans date qui recevront la version neutre.</p>
+      <label><input type="checkbox" id="abt" checked> Garder 10 % de la base en version classique pour mesurer l'effet</label>
+      <label><input type="checkbox" id="tch" checked> Ajouter une phrase « du moment » pour chaque client, selon son mois personnel</label>
+      <label><input type="checkbox" id="bdy" checked> Envoyer à chacun son meilleur jour de la semaine, selon son jour personnel</label>
+      <p class="muted">Les versions apparaissent ci-dessous. Faites défiler, relisez et corrigez si besoin.</p>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h2>Les versions</h2>
+    <p class="muted" id="vhint">Cliquez sur « Générer » pour voir les versions.</p>
+    <div class="vers" id="vers"></div>
+    <div class="actions">
+      <button class="btn ghost" type="button" id="prev">Précédente</button>
+      <button class="btn ghost" type="button" id="next">Suivante</button>
+      <button class="btn" type="button" id="send" disabled>Envoyer (simulation)</button>
+    </div>
+    <div id="sent"></div>
+  </div>
+</section>
+
+<style>
+.phone{max-width:380px;margin:auto;background:#fff;color:#16123A;border-radius:32px;padding:28px 22px;border:8px solid #16123A}
+.phone h3{font-size:26px;font-weight:600;color:#2a1d2e}
+.phone p{color:#5d4d63;font-size:15px}
+.phone input{width:100%;border:1px solid #d9cfe0;border-radius:10px;padding:12px;margin-top:6px;background:#fff;color:#2a1d2e}
+.phone label{color:#5d4d63}
+.phone .btn{width:100%;margin-top:18px}
+.phone small{display:block;color:#7d6c84;font-size:13px;margin-top:12px;line-height:1.4}
+.ok{color:#2a1d2e;background:#ffe3e9;border-radius:10px;padding:12px;margin-top:14px;font-size:15px}
+</style>
+<section id="v-form" hidden>
+  <h1 class="title">Ce que voit le client</h1>
+  <p class="lead">Un email et une date d'anniversaire, rien de plus. Aucun nombre, aucun quiz. Le cadeau d'anniversaire donne envie de remplir la date. Essayez : le contact s'ajoute à votre liste.</p>
+  <form class="phone" id="sform">
+    <h3>Une surprise pour votre anniversaire</h3>
+    <p>Inscrivez-vous et recevez un cadeau chaque année le jour J.</p>
+    <label for="sn">Prénom</label><input id="sn" required autocomplete="given-name">
+    <label for="se">Email</label><input id="se" type="email" required autocomplete="email">
+    <label for="sd">Date d'anniversaire</label><input id="sd" type="date">
+    <label style="display:flex;gap:8px;align-items:flex-start;margin-top:14px"><input type="checkbox" id="sc" required style="width:auto;margin-top:4px"> J'accepte de recevoir les emails de la boutique.</label>
+    <button class="btn" type="submit">Je m'inscris</button>
+    <small>Votre date d'anniversaire nous permet de vous offrir une attention et de personnaliser nos messages. Désinscription en un clic.</small>
+    <div id="sok"></div>
+  </form>
+</section>
+
+<style>
+.shops{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.shop{display:flex;flex-direction:column;gap:8px}
+.shop .top{display:flex;align-items:center;gap:12px}
+.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-family:'Archivo Black',Inter,sans-serif;font-weight:600;font-size:18px;color:#16123A;flex:none}
+.shop h3{font-size:18px;font-weight:600}
+.shop .btn{margin-top:auto}
+.on{color:var(--rose);font-size:14px;font-weight:500}
+.steps{display:grid;gap:10px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:600}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:24px;width:min(92vw,440px)}
+dialog::backdrop{background:#0009}
+.prog{height:10px;background:var(--line);border-radius:5px;overflow:hidden;margin:16px 0 8px}
+.prog div{height:100%;width:0;background:var(--rose);transition:width .2s}
+.live{display:grid;gap:8px;margin-top:12px}
+.live div{font-size:14px;padding:10px 12px;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+</style>
+<style>
+.ch h2{font-size:22px;font-weight:600;margin-bottom:6px}
+.chg{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-bottom:16px}
+.logos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:12px}
+.lg{border-radius:16px;min-height:150px;display:grid;place-items:center;font-family:'Archivo Black',Inter,sans-serif;font-weight:600;font-size:46px;letter-spacing:-.01em}
+.lg span{display:flex;align-items:center}
+.sw{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:12px}
+.sw div{border-radius:14px;min-height:120px;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;border:1px solid var(--line)}
+.sw b{font-size:15px}
+.ty1{font-family:'Archivo Black',Inter,sans-serif;font-weight:500;font-size:44px;letter-spacing:-.04em;line-height:1.05}
+.ty2{font-size:17px}
+.dd{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.dd ul{padding-left:18px;margin:8px 0 0}
+.dd li{margin-bottom:6px}
+.ok2 h3{color:#2E9E6B}.no2 h3{color:var(--rose)}
+.motif{height:140px;border-radius:16px;background:var(--nuit);position:relative;overflow:hidden;margin-top:12px}
+.motif::before{content:"";position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border-radius:50%;border:1px solid #C9B6FF55;box-shadow:0 0 0 30px #C9B6FF14,0 0 0 60px #C9B6FF0c,0 0 0 90px #C9B6FF07}
+</style>
+<section id="v-charte" hidden class="ch">
+  <h1 class="title">La direction artistique d'Onze</h1>
+  <p class="lead">Pop, directe et joyeuse : des couleurs franches et des étiquettes collées comme des stickers. Onze a l'air d'un outil moderne qui donne des résultats, pas d'un logiciel austère ni d'un cabinet de voyance.</p>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>Le logo</h2>
+    <p class="muted">Le nom seul, en capitales très épaisses (police Archivo Black), sans étiquette. Les stickers penchés restent réservés aux visuels et aux messages. Sur l'icône d'application, le logo tient sur fond bleu roi.</p>
+    <div class="logos">
+      <div class="lg" style="background:#3B2CC9;color:#fff"><span>ONZE</span></div>
+      <div class="lg" style="background:#EEF0FF;color:#16123A;border:2px solid #16123A"><span>ONZE</span></div>
+      <div class="lg" style="background:#16123A;color:#C6F432"><span>ONZE</span></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>Les couleurs</h2>
+    <p class="muted">Bleu roi pour la marque, fuchsia pour les étiquettes et les boutons, vert acide pour surligner ce qui compte. Encre pour le texte et les contours. Une seule couleur vive par zone, les autres restent en retrait.</p>
+    <div class="sw">
+      <div style="background:#3B2CC9;color:#fff"><b>Bleu roi</b>#3B2CC9 · couleur de marque</div>
+      <div style="background:#FF4FA3;color:#16123A"><b>Fuchsia</b>#FF4FA3 · étiquettes, boutons</div>
+      <div style="background:#C6F432;color:#16123A"><b>Vert acide</b>#C6F432 · surlignage</div>
+      <div style="background:#16123A;color:#F4F5FF"><b>Encre</b>#16123A · texte, contours</div>
+      <div style="background:#EEF0FF;color:#16123A"><b>Lavande</b>#EEF0FF · fond</div>
+    </div>
+  </div>
+
+  <div class="chg">
+    <div class="card">
+      <h2>Les typographies</h2>
+      <p class="muted">Archivo Black pour le logo, les titres et les grands chiffres : épaisse, elle se lit de loin, même en petit sur une pub. Inter pour tout le reste : lisible sur téléphone.</p>
+      <div class="ty1">ONZE ×12</div>
+      <p class="muted" style="margin:4px 0 14px">Archivo Black · logo, titres, chiffres</p>
+      <div class="ty2">Écris une fois. <span style="background:#C6F432;color:#16123A;padding:0 4px;border-radius:4px">Onze fait le reste.</span></div>
+      <p class="muted" style="margin:4px 0 0">Inter · textes, boutons, interface (Google Fonts, gratuites)</p>
+    </div>
+    <div class="card">
+      <h2>Les stickers</h2>
+      <p class="muted">Des pastilles arrondies et penchées (« ×12 », « nouveau », « −30 % ») collées sur les visuels, et des mots surlignés en vert acide. Deux stickers maximum par visuel, sinon ça devient fouillis.</p>
+      <p style="margin:18px 0 0;font-size:22px;font-family:'Archivo Black',Inter,sans-serif">PIVOINES <b class="stk" style="background:#C6F432;color:#16123A">arrivage</b> <b class="stk">−20 %</b></p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-bottom:16px">
+    <h2>Le ton</h2>
+    <div class="dd">
+      <div class="ok2"><h3>À faire</h3><ul><li>Vouvoyer les commerçants, rester simple et chaleureux.</li><li>Parler de résultats concrets : temps gagné, clients qui reviennent.</li><li>Assumer avec franchise : « pas une science exacte ».</li><li>Des phrases courtes et punchy, des exemples tirés du quotidien d'une boutique.</li></ul></div>
+      <div class="no2"><h3>À éviter</h3><ul><li>Le vocabulaire ésotérique lourd : énergies, vibrations, destin.</li><li>Les promesses chiffrées : « +50 % de ventes garanti ».</li><li>Les étoiles, lunes et boules de cristal dans les visuels.</li><li>Le jargon marketing : « funnel », « growth », « ROIste ».</li></ul></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>La signature</h2>
+    <p class="ty1" style="font-size:clamp(22px,4vw,32px);margin:8px 0">Un message, douze façons de toucher.</p>
+    <p class="muted" style="margin:0">Variante courte pour les réseaux : « Écrivez une fois. Touchez chacun. »</p>
+  </div>
+</section>
+
+<style>
+.pinc{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));margin-bottom:24px}
+.calc .res{font-family:'Archivo Black',Inter,sans-serif;font-weight:300;font-size:64px;line-height:1;color:var(--rose);margin-top:12px}
+.calc ol{padding-left:20px;margin:8px 0 0;color:var(--soft)}
+.calc ol b{color:var(--ink)}
+.prof{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.pc .hd{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.pc .nb{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-family:'Archivo Black',Inter,sans-serif;font-size:22px;font-weight:600;background:var(--rose);color:#16123A;flex:none}
+.pc .nb.m{background:var(--dusk);color:#16123A}
+.pc dl{margin:0;display:grid;gap:6px;font-size:14px}
+.pc dt{color:var(--soft);font-size:12px;margin-top:4px}
+.pc dd{margin:0}
+.pc .ex{background:var(--bg);border-radius:10px;padding:10px 12px;font-style:italic}
+</style>
+<section id="v-profils" hidden>
+  <h1 class="title">La numérologie, avec des pincettes</h1>
+  <p class="lead">Ce que c'est, comment on calcule le profil d'un client, et ce que chaque profil apprécie dans un message. Expliqué simplement.</p>
+  <div class="pinc">
+    <div class="card">
+      <h2>C'est quoi ?</h2>
+      <p>La numérologie est une tradition très ancienne, souvent rattachée à Pythagore. Elle associe des nombres à des tendances de caractère.</p>
+      <p><b>Ce n'est pas une science.</b> Aucune étude ne montre qu'une date de naissance décide de la personnalité ou des achats de quelqu'un. Personne n'est « enfermé » dans son nombre.</p>
+      <p class="muted" style="margin-bottom:0">Onze s'en sert comme d'une grille de lecture pour varier le ton de vos messages. Ce n'est pas une vérité sur vos clients. Pour savoir ce qui marche vraiment, regardez votre test A/B.</p>
+    </div>
+    <div class="card calc">
+      <h2>Comment on calcule le profil</h2>
+      <p class="muted">On additionne tous les chiffres de la date de naissance, puis on recommence jusqu'à n'avoir qu'un seul chiffre. On s'arrête aussi sur 11 et 22, les « nombres maîtres ». Essayez :</p>
+      <label for="calcD">Date de naissance</label>
+      <input class="field" type="date" id="calcD" value="1991-03-14">
+      <div class="res" id="calcR"></div>
+      <ol id="calcS"></ol>
+      <div id="calcC" style="margin-top:14px"></div>
+    </div>
+  </div>
+  <div class="card" style="margin-bottom:24px">
+    <h2>Les cycles : année, mois et jour personnels</h2>
+    <p>Le profil (chemin de vie) ne change jamais. Mais la tradition ajoute des <b>cycles</b> qui, eux, changent : ils décrivent « l'humeur du moment » de chaque personne.</p>
+    <ol style="padding-left:20px;color:var(--soft)">
+      <li><b style="color:var(--ink)">Année personnelle</b> : jour + mois de naissance + année en cours. Elle change chaque année, sur un cycle de 9 ans.</li>
+      <li><b style="color:var(--ink)">Mois personnel</b> : année personnelle + mois en cours.</li>
+      <li><b style="color:var(--ink)">Jour personnel</b> : mois personnel + jour du mois.</li>
+    </ol>
+    <p class="muted">Onze s'en sert de trois façons : le ton de fond vient du profil, une phrase « du moment » vient du mois personnel, et le jour d'envoi est choisi selon le jour personnel (1, 3, 5 ou 8, réputés dynamiques dans la tradition). Toujours avec les mêmes pincettes : ce sont des repères, pas des prédictions.</p>
+    <div class="prof" id="cyc"></div>
+  </div>
+  <h2 style="margin-bottom:6px">Les 11 profils + 1 neutre</h2>
+  <div class="vm" style="margin-bottom:12px"></div>
+  <p class="muted" style="margin:0 0 16px">Ce sont des tendances générales, pas des certitudes. Le client ne voit jamais son profil : il reçoit seulement un message dans le ton qui lui correspond.</p>
+  <div class="prof" id="prof"></div>
+</section>
+
+<section id="v-niche" hidden>
+  <h1 class="title">Votre métier</h1>
+  <p class="lead">Onze s'adapte à votre activité : les types de messages, les modèles et les exemples changent selon votre choix.</p>
+  <div class="shops" id="niches"></div>
+</section>
+
+<style>
+.mods{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.mod{display:flex;gap:14px;align-items:flex-start;cursor:pointer;padding:16px}
+.mod input{width:22px;height:22px;margin-top:2px;accent-color:#ff8fa3;flex:none}
+.mod.sel{border-color:var(--rose)}
+.sum{position:sticky;bottom:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--rose);border-radius:14px;padding:12px 16px;margin-top:16px}
+.sum .btn{margin-left:auto}
+</style>
+<section id="v-outils" hidden>
+  <h1 class="title">Vos outils</h1>
+  <p class="lead">Cochez seulement ce dont vous avez besoin. Pour le métier <b id="modNiche"></b>, nous avons présélectionné les outils conseillés. Vous payez selon le nombre d'outils.</p>
+  <div class="mods" id="mods"></div>
+  <div class="sum"><span id="modSum"></span><button class="btn ghost" type="button" id="modRec">Revenir aux conseillés</button><button class="btn" type="button" data-go="shop">Valider</button></div>
+  <p class="muted" style="margin-top:12px">Tarifs indicatifs : 1 à 3 outils 29 €, 4 à 6 outils 49 €, 7 outils et plus 79 € par mois.</p>
+</section>
+
+<style>
+.col2{display:grid;gap:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:860px){.col2{grid-template-columns:minmax(0,1fr)}}
+.ideas{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.idc h3{font-size:17px;font-weight:600;margin:6px 0}
+.idc p{margin:0;color:var(--soft);font-size:14.5px}
+.idc .tip{margin-top:10px;font-size:13.5px;color:var(--ink);background:light-dark(#F2F3FF,#1D1A4F);border-radius:10px;padding:8px 10px}
+.idc .use{margin-top:12px}
+.kind{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:light-dark(#FFE3F1,#4A2230);color:light-dark(#9B2C1F,#FFB3D6)}
+.types{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.types button{background:none;border:1px solid var(--line);color:var(--soft);border-radius:99px;padding:8px 14px;min-height:40px;font-size:14px}
+.types button[aria-pressed=true]{background:var(--rose);border-color:var(--rose);color:#16123A;font-weight:600}
+.prev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));align-items:start;margin-top:16px}
+.poster{background:#16123A;color:#F4F5FF;border-radius:18px;padding:22px;text-align:center;display:grid;gap:12px;justify-items:center}
+.poster .pl{font-family:'Archivo Black',Inter,sans-serif;font-weight:600;font-size:22px;color:#C6F432}.poster .pl i{font-style:normal;color:#FF4FA3}
+.poster h3{font-family:'Archivo Black',Inter,sans-serif;font-weight:500;font-size:21px;line-height:1.15;letter-spacing:-.02em}
+.poster .qr{background:#fff;border-radius:14px;padding:12px;width:160px;height:160px}
+.poster .qr img,.poster .qr canvas{width:136px!important;height:136px!important}
+.poster small{color:#C7CAEE;font-size:13px}
+.mform{max-width:330px;width:100%;margin:auto;background:#fff;color:#16123A;border-radius:28px;padding:22px 18px;border:7px solid #16123A}
+.mform h4{font-size:19px;margin:0 0 4px}
+.mform p{color:#5d4d63;font-size:13.5px;margin:0 0 8px}
+.mform label{color:#5d4d63;font-size:13px;margin:10px 0 4px}
+.mform input,.mform select{width:100%;border:1px solid #d9cfe0;border-radius:10px;padding:10px;background:#fff;color:#16123A}
+.stars{display:flex;gap:6px}.stars button{flex:1;border:1px solid #d9cfe0;background:#fff;border-radius:10px;min-height:40px;font-size:15px;color:#16123A}
+.stars button[aria-pressed=true]{background:#FF4FA3;border-color:#FF4FA3;font-weight:600}
+.mform .btn{width:100%;margin-top:14px}
+.mform small{display:block;color:#7d6c84;font-size:12px;margin-top:10px;line-height:1.4}
+</style>
+<section id="v-collecte" hidden>
+  <h1 class="title">Pas encore de fichier clients ? On le construit ensemble</h1>
+  <p class="lead">Pas encore de fichier clients ? Pas de problème : beaucoup de commerçants partent de zéro. Voici des idées adaptées à <b id="colNiche"></b>, et un générateur de QR code pour commencer dès aujourd'hui.</p>
+  <h2 style="margin-bottom:12px">Les idées pour votre métier</h2>
+  <div class="ideas" id="colIdeas"></div>
+
+  <div class="card" style="margin-top:24px">
+    <h2>Créez votre QR code</h2>
+    <p class="muted">Choisissez un formulaire, personnalisez l'accroche, puis imprimez l'affiche pour votre comptoir, vos colis ou vos devis. Chaque réponse arrive directement dans vos contacts, avec la date d'anniversaire.</p>
+    <div class="types" id="colTypes" role="group" aria-label="Type de formulaire"></div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));margin-top:8px">
+      <div><label for="colHook">Accroche de l'affiche</label><input class="field" id="colHook"></div>
+      <div><label for="colGift">Ce que le client gagne</label><input class="field" id="colGift"></div>
+    </div>
+    <div class="prev">
+      <div><p class="muted" style="margin:0 0 8px">L'affiche à imprimer</p>
+        <div class="poster"><div class="pl">ONZE · <span id="pBiz"></span></div><h3 id="pHook"></h3><div class="qr" id="qr"></div><small id="pGift"></small></div>
+        <p class="hint" style="margin-top:8px">Lien du formulaire : <span id="pUrl"></span></p>
+      </div>
+      <div><p class="muted" style="margin:0 0 8px">Ce que voit le client après le scan (essayez-le)</p>
+        <form class="mform" id="mf"></form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-activite" hidden>
+  <h1 class="title">Ce que vous vendez</h1>
+  <p class="lead">Décrivez votre commerce comme à un nouveau vendeur : produits, prix, stock du moment, clientèle, ton. L'agent IA s'en sert pour toutes vos campagnes. Vous pourrez le modifier à tout moment.</p>
+  <textarea class="field" id="act2" style="min-height:200px"></textarea>
+</section>
+
+<style>
+.hist td b{font-weight:600}
+.st{display:inline-block;font-size:12.5px;font-weight:600;border-radius:99px;padding:3px 10px}
+.st.sent{background:light-dark(#E3F5EC,#1E3B2E);color:light-dark(#1E7A4E,#8FE0B5)}
+.st.plan{background:light-dark(#E0E3FF,#2C2A6E);color:light-dark(#3B2CC9,#DCDFFF)}
+.st.draft{background:var(--line);color:var(--soft)}
+.fin{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:32px;padding:20px;border-radius:18px;background:var(--panel);border:1px solid var(--rose)}
+</style>
+<section id="v-hist" hidden>
+  <h1 class="title">Historique des campagnes</h1>
+  <p class="lead">Toutes vos campagnes, envoyées ou programmées, avec leurs résultats.</p>
+  <div class="card" style="padding:8px 12px">
+    <table class="stack hist"><thead><tr><th>Date</th><th>Campagne</th><th>Canal</th><th>Clients</th><th>Statut</th><th>Résultats</th></tr></thead><tbody id="hb"></tbody></table>
+  </div>
+  <p class="hint" style="margin-top:8px">Les campagnes passées sont des exemples. Celles que vous envoyez dans la démo s'ajoutent en haut.</p>
+</section>
+
+<section id="v-shop" hidden>
+  <h1 class="title">Connectez votre boutique ou votre caisse</h1>
+  <p class="lead">Boutique en ligne, agenda de rendez-vous ou logiciel de caisse : une fois connecté, votre outil envoie tout seul vos clients à Onze. Les anciens tout de suite, les nouveaux à chaque commande ou rendez-vous.</p>
+  <div class="card" style="margin-bottom:16px">
+    <h2>Comment ça marche</h2>
+    <ol class="steps" style="margin-top:12px">
+      <li><div><b>Choisissez votre outil</b><div class="muted">Shopify, Wix, Planity, Google Agenda…</div></div></li>
+      <li><div><b>Autorisez Onze</b><div class="muted">Vous vous connectez à votre boutique et vous dites oui. Comme quand on se connecte « avec Google ».</div></div></li>
+      <li><div><b>Vos clients arrivent tout seuls</b><div class="muted">Onze ajoute aussi la case « date d'anniversaire » au paiement ou à la réservation.</div></div></li>
+    </ol>
+  </div>
+  <div class="shops" id="shops"></div>
+  <div class="card" style="margin-top:16px" id="liveBox" hidden>
+    <h2>En direct de votre boutique</h2>
+    <p class="muted">Les dernières commandes arrivées dans Onze (simulation).</p>
+    <div class="live" id="live"></div>
+  </div>
+  <p class="muted" style="margin-top:16px">Maquette : la connexion est simulée, aucune vraie boutique n'est reliée.</p>
+  <div class="fin"><div><b>Votre espace est prêt.</b><div class="muted">Vous pourrez revenir ici à tout moment, dans Réglages.</div></div><button class="btn" type="button" id="cfgDone" style="margin-left:auto">Créer ma première campagne</button></div>
+</section>
+
+<dialog id="dlg">
+  <h2 id="dT">Connecter</h2>
+  <div id="dStep1">
+    <label for="dUrl">Adresse de votre boutique</label>
+    <input class="field" id="dUrl" placeholder="ma-boutique.fr">
+    <label style="display:flex;gap:8px;align-items:flex-start"><input type="checkbox" id="dChk" checked style="margin-top:5px"> Ajouter la case « date d'anniversaire » au paiement</label>
+    <div class="actions"><button class="btn" type="button" id="dGo">Autoriser Onze</button><button class="btn ghost" type="button" id="dNo">Annuler</button></div>
+  </div>
+  <div id="dStep2" hidden>
+    <p class="muted" id="dMsg">Import de vos clients…</p>
+    <div class="prog"><div id="dBar"></div></div>
+    <div class="actions"><button class="btn" type="button" id="dOk" hidden>Voir mes contacts</button></div>
+  </div>
+</dialog>
+
+<style>
+.tl{display:grid;gap:10px}
+.ev{display:grid;grid-template-columns:76px minmax(0,1fr);gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.ev .dt{font-family:'Archivo Black',Inter,sans-serif;font-size:22px;font-weight:300;line-height:1.1}
+.ev .dt small{display:block;font-size:13px;color:var(--soft);font-family:Inter}
+.ev b{font-weight:600}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--line);color:var(--soft);margin-left:6px}
+</style>
+<section id="v-cal" hidden>
+  <h1 class="title">Envois automatiques</h1>
+  <p class="lead">Onze prépare les messages clés à l'avance et les cale sur le rythme de chaque client. Vous validez, il envoie.</p>
+  <div class="tl" id="tl"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+{
+const P={
+ 1:{n:'Initiative',a:"Mettez en avant l'exclusivité et la nouveauté. Phrases courtes, il aime être le premier."},
+ 2:{n:'Lien',a:"Parlez de partage, de douceur et d'idées cadeaux. Rassurez, prenez votre temps."},
+ 3:{n:'Joie',a:"Soyez enjoué, coloré, créatif. Montrez le plaisir avant le produit."},
+ 4:{n:'Fiabilité',a:"Donnez des faits : matières, durée, fabrication. Évitez le flou."},
+ 5:{n:'Liberté',a:"Proposez de la nouveauté et du choix. Évitez la contrainte."},
+ 6:{n:'Foyer',a:"Parlez maison, famille, cocon. Ton chaleureux et protecteur."},
+ 7:{n:'Profondeur',a:"Sobriété, qualité, sens. Peu d'arguments mais choisis."},
+ 8:{n:'Réussite',a:"Valeur, rentabilité, haut de gamme. Allez droit au but."},
+ 9:{n:'Générosité',a:"Artisanat, engagement, fait avec soin. Parlez de sens."},
+ 11:{n:'Intuition',a:"Inspiration, ressenti, ce qui attire. Ton évocateur."},
+ 22:{n:'Bâtisseur',a:"Vision, projet, construire quelque chose. Ton ambitieux."},
+ 0:{n:'Neutre',a:"Pas de date connue : version standard."}
+};
+const STY={1:'Direct',2:'Attentionné',3:'Enjoué',4:'Factuel',5:'Curieux',6:'Chaleureux',7:'Réfléchi',8:'Efficace',9:'Engagé',11:'Intuitif',22:'Ambitieux',0:'Standard'};
+let VM='num';try{VM=localStorage.getItem('onze_v')==='style'?'style':'num'}catch(e){}
+const lab=k=>VM==='style'?STY[k]:P[k].n;
+const pill=k=>VM==='style'?`<span class="pill ${k?'':'none'}">${STY[k]}</span>`:`<span class="pill ${k?'':'none'}">${k||'—'}</span> <span class="hint">${P[k].n}</span>`;
+const SEG={nouveau:['Nouveau client','souhaiter la bienvenue et rassurer'],occasionnel:['Occasionnel','donner une bonne raison de revenir'],fidele:['Fidèle','remercier, ton complice'],vip:['VIP','privilège et exclusivité'],relancer:['À relancer','« vous nous manquez », offre de retour']};
+const SEGK=Object.keys(SEG);
+const hsh=x=>[...x].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
+const beh=c=>{const h=hsh(c.e||c.n);return{a:[1,1,2,3,4,5,6,9].at(h%8),l:2+(h>>>4)%120,p:15+(h>>>9)%90}};
+const seg=c=>c.l>90?'relancer':(c.p>=80||c.a>=8)?'vip':c.a===1?'nouveau':c.a>=4?'fidele':'occasionnel';
+const KEYS=[1,2,3,4,5,6,7,8,9,11,22,0];
+const FB={
+ 1:['En avant-première pour vous :','Soyez parmi les premiers à en profiter.'],
+ 2:['Une attention rien que pour vous :','Nous serons ravis de vous accompagner, à votre rythme.'],
+ 3:['Une bonne nouvelle pour vous :','Faites-vous plaisir !'],
+ 4:['L’essentiel à savoir :','Tout est clair et fiable, sans mauvaise surprise.'],
+ 5:['Envie de nouveauté ?','Vous restez libre de choisir, sans engagement.'],
+ 6:['Pensé pour vous et vos proches :','Pour que vous vous sentiez bien, comme à la maison.'],
+ 7:['Pour un moment à vous :','Peu de choses, mais bien choisies.'],
+ 8:['Le bon choix, au bon moment :','Une vraie valeur pour ce que vous investissez.'],
+ 9:['Fait avec soin :','Chaque détail est pensé avec attention.'],
+ 11:['Ce qui vous attire :','Laissez-vous guider par votre intuition.'],
+ 22:['Pour construire sur du solide :','Une base durable pour vos projets.'],
+ 0:['','']
+};
+const NI={
+ boutique:{r:['news','sms','fiche','panier','anniv','parler'],l:'Boutique en ligne',d:'Bijoux, bougies, cosmétiques, déco…',biz:'Atelier Lueur',c:'#ff8fa3',m:[
+  ['Newsletter promo','news',"Soldes d'hiver : -20 % sur les bougies","Bonjour,\n\nNos bougies d'hiver passent à -20 % jusqu'à dimanche. Cire de soja, mèche en coton, 50 heures de combustion. Trois senteurs : sapin, cannelle-orange et bois fumé.\n\nÀ très vite en boutique ou sur le site."],
+  ['Relance de panier','panier','Votre panier vous attend',"Bonjour,\n\nVous avez laissé une bougie Bois fumé dans votre panier. Elle est encore disponible, et la livraison est offerte dès 40 €.\n\nÀ bientôt."],
+  ['Anniversaire','anniv','Joyeux anniversaire !',"Bonjour,\n\nToute l'équipe vous souhaite un très joyeux anniversaire. Pour l'occasion, voici 15 % sur votre prochaine commande avec le code FETE15, valable un mois.\n\nBelle journée."]]},
+ artisan:{r:['devis','sms','avis','parler'],l:'Artisan',d:'Menuisier, cuisiniste, plombier, paysagiste…',biz:'Menuiserie Duval',c:'#f5a05a',m:[
+  ['Envoi de devis','devis','Votre devis pour la cuisine sur mesure',"Bonjour,\n\nVous trouverez ci-joint le devis pour votre cuisine sur mesure : 7 800 € TTC, chêne massif, pose comprise, délai de 6 semaines.\n\nJe reste disponible pour en parler ou passer revoir les mesures."],
+  ['Relance de devis','devis','Avez-vous pu regarder notre devis ?',"Bonjour,\n\nJe me permets de revenir vers vous au sujet du devis envoyé la semaine dernière. Avez-vous des questions ? Je peux bloquer une date de pose dès votre accord.\n\nBonne journée."],
+  ['Fin de chantier','avis','Votre chantier est terminé',"Bonjour,\n\nLa pose est terminée. Merci pour votre confiance. Pensez à huiler le plan de travail une fois par an. Si vous êtes satisfait, un avis en ligne nous aiderait beaucoup.\n\nÀ bientôt."]]},
+ beaute:{r:['rdv','sms','suivi','anniv','avis'],l:'Coiffure et beauté',d:'Coiffeur, institut, ongles, spa…',biz:'Institut Sakura',c:'#b48ae6',m:[
+  ['Rappel de rendez-vous','rdv','Rappel : votre rendez-vous jeudi à 14 h',"Bonjour,\n\nPetit rappel : votre soin du visage est prévu jeudi à 14 h. En cas d'empêchement, prévenez-nous 24 h à l'avance.\n\nÀ jeudi."],
+  ['Conseils après soin','suivi','Vos conseils après le soin',"Bonjour,\n\nMerci pour votre visite. Pour garder les effets du soin : buvez beaucoup d'eau, évitez le maquillage 12 h et appliquez une crème hydratante matin et soir.\n\nÀ bientôt."],
+  ['Anniversaire','anniv','Un cadeau pour votre anniversaire',"Bonjour,\n\nJoyeux anniversaire ! Ce mois-ci, votre prochain soin est à -20 %. Il suffit de le mentionner à la réservation.\n\nBelle journée."]]},
+ immo:{r:['news','suivi','fiche','parler'],l:'Immobilier',d:'Agent, mandataire, gestion locative…',biz:'Agence Les Tilleuls',c:'#8fd3e8',m:[
+  ['Présentation d’un bien','news','Maison 5 pièces avec jardin, à 15 min de Tours',"Bonjour,\n\nUne maison vient d'entrer à l'agence : 5 pièces, 120 m², jardin de 600 m², garage, à 15 minutes de Tours. Prix : 289 000 €.\n\nJe peux vous la faire visiter cette semaine."],
+  ['Relance après visite','suivi','Suite à votre visite',"Bonjour,\n\nMerci d'être venu visiter la maison samedi. Qu'en avez-vous pensé ? D'autres visites sont prévues cette semaine.\n\nJe reste à votre écoute."]]},
+ coach:{r:['suivi','news','rdv','anniv'],l:'Coach et bien-être',d:'Coach, sophrologue, naturopathe…',biz:'Cabinet Équilibre',c:'#95bf47',m:[
+  ['Message de suivi','suivi','Comment allez-vous depuis notre séance ?',"Bonjour,\n\nCela fait une semaine depuis notre séance. Avez-vous pu mettre en place l'exercice du matin ? N'hésitez pas à me dire ce qui a marché ou non.\n\nÀ bientôt."],
+  ['Invitation atelier','news','Atelier respiration samedi 18 janvier',"Bonjour,\n\nJ'organise un atelier respiration samedi 18 janvier de 10 h à 12 h, en petit groupe de 8 personnes. Tarif : 35 €.\n\nRépondez à ce message pour réserver votre place."]]},
+ gite:{r:['news','avis','sms'],l:'Gîte et hôtel',d:'Gîte, chambre d’hôtes, hôtel…',biz:'Le Mas des Oliviers',c:'#ffd23f',m:[
+  ['Bienvenue avant l’arrivée','news','Votre séjour au Mas des Oliviers',"Bonjour,\n\nNous avons hâte de vous accueillir vendredi. Arrivée à partir de 16 h, la clé est dans la boîte à côté du portail. Le marché du village a lieu samedi matin.\n\nBonne route."],
+  ['Demande d’avis','avis','Merci pour votre séjour',"Bonjour,\n\nMerci d'avoir séjourné chez nous. Si vous avez aimé votre séjour, un petit avis en ligne nous aiderait beaucoup.\n\nAu plaisir de vous revoir."]]},
+ quartier:{r:['sms','news','anniv','parler'],l:'Commerce de quartier',d:'Fleuriste, caviste, boulangerie, librairie…',biz:'Fleurs de Margot',c:'#f78ca2',m:[
+  ['SMS promo','sms','Bouquets de saison à -15 % ce week-end',"Bonjour, ce week-end les bouquets de saison sont à -15 % chez Fleurs de Margot. Ouvert samedi et dimanche matin."],
+  ['Fête des mères','news','Fête des mères : commandez votre bouquet',"Bonjour,\n\nLa fête des mères arrive dimanche 31 mai. Commandez votre bouquet avant jeudi pour être sûr de l'avoir. Livraison possible dans le quartier.\n\nÀ bientôt."]]}
+};
+let NK='boutique';try{const x=localStorage.getItem('onze_n');if(x&&NI[x])NK=x}catch(e){}
+const biz=()=>NI[NK].biz;
+const seed=[
+ ['Léa Martin','lea.martin@exemple.fr','1991-03-14'],['Hugo Bernard','hugo.b@exemple.fr','1985-11-02'],
+ ['Chloé Petit','chloe.petit@exemple.fr','1996-07-29'],['Nadia Haddad','nadia.h@exemple.fr','1979-12-27'],
+ ['Thomas Robert','t.robert@exemple.fr','1988-05-05'],['Inès Moreau','ines.m@exemple.fr','2000-01-09'],
+ ['Lucas Fournier','lucas.f@exemple.fr',''],['Camille Girard','camille.g@exemple.fr','1993-09-18'],
+ ['Sofia Lopez','sofia.lopez@exemple.fr','1983-02-11'],['Mathis Bonnet','mathis.b@exemple.fr','1999-12-24'],
+ ['Julie Lambert','julie.l@exemple.fr',''],['Yanis Rousseau','yanis.r@exemple.fr','1990-04-22'],
+ ['Emma Vincent','emma.v@exemple.fr','1987-08-16'],['Paul Mercier','paul.m@exemple.fr','1975-06-30'],
+ ['Manon Faure','manon.f@exemple.fr','1998-01-03'],['Karim Blanc','karim.b@exemple.fr','1982-10-07']
+];
+let C;
+try{C=JSON.parse(localStorage.getItem('onze_c')||'null')}catch(e){}
+if(!Array.isArray(C))C=seed.map(([n,e,d])=>({n,e,d}));
+const save=()=>{try{localStorage.setItem('onze_c',JSON.stringify(C))}catch(e){}};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=d=>{if(!d)return 0;let s=[...d.replace(/\D/g,'')].reduce((a,b)=>a+ +b,0);while(s>9&&s!==11&&s!==22)s=[...String(s)].reduce((a,b)=>a+ +b,0);return s};
+const red=n=>{while(n>9&&n!==11&&n!==22)n=[...String(n)].reduce((a,b)=>a+ +b,0);return n};
+const dsum=x=>[...String(x)].reduce((a,b)=>a+ +b,0);
+const today=()=>{const t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())};
+const cyc=(d,at)=>{if(!d)return null;at=at||today();const[,m,j]=d.split('-');const an=red(dsum(+j)+dsum(+m)+dsum(at.getFullYear()));const mo=red(an+dsum(at.getMonth()+1));const jo=red(mo+dsum(at.getDate()));return{an,mo,jo}};
+const CY={1:['Nouveau départ','C’est le bon moment pour commencer quelque chose de nouveau.'],2:['Liens et patience','Prenez le temps, et pensez à ceux qui comptent.'],3:['Plaisir et expression','Faites-vous plaisir, vous le méritez.'],4:['Construire, s’organiser','Un choix solide, qui va durer.'],5:['Changement','Un peu de nouveauté fait toujours du bien.'],6:['Foyer et proches','Pour prendre soin de vous et de vos proches.'],7:['Pause et recul','Accordez-vous un moment de calme.'],8:['Concret et réussite','Un choix qui en vaut vraiment la peine.'],9:['Bilan et générosité','Une belle façon de clore ce chapitre.'],11:['Inspiration','Écoutez ce qui vous attire.'],22:['Grands projets','Une pierre de plus à vos projets.']};
+const GOOD=[1,3,5,8];
+const bestDay=d=>{if(!d)return null;const t=today();for(let i=0;i<7;i++){const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i);if(GOOD.includes(cyc(d,x).jo))return x}return t};
+const jfmt=x=>['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'].at(x.getDay())+' '+x.getDate();
+const fmt=d=>{if(!d)return '';const[y,m,j]=d.split('-');return `${+j} ${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'].at(+m-1)}`};
+
+/* navigation */
+const STEPS=[['niche','1. Métier'],['outils','2. Outils'],['collecte','3. Collecte'],['shop','4. Connexion'],['contacts','5. Clients'],['objectifs','6. Objectifs'],['agent','7. Agent IA'],['news','8. Message'],['bord','9. Résultats']];
+const guide=v=>{const i=STEPS.findIndex(s=>s[0]===v),g=$('guide');g.hidden=true;if(g.hidden)return;
+ const nx=STEPS[i+1];g.innerHTML=STEPS.map(([k,l],j)=>`<span class="${j===i?'cur':j<i?'done':''}">${l}</span>`).join('')+(i>-1&&nx?`<button class="btn" data-go="${nx[0]}">Étape suivante</button>`:i===STEPS.length-1?`<button class="btn ghost" data-go="form">Bonus : le formulaire client</button>`:`<button class="btn ghost" data-go="shop">Revenir au parcours</button>`)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;if(g==='prix')return;goto(g)});
+const TABS={campagnes:['objectifs','agent','news','hist','cal'],clients:['contacts','collecte','profils'],resultats:['bord'],reglages:['niche','activite','outils','shop']};
+const TS={campagnes:'Campagnes',clients:'Clients',resultats:'Résultats',reglages:'Réglages'};
+const TL={campagnes:'Mes campagnes',clients:'Mes clients',resultats:'Résultats',reglages:'Réglages'};
+const APP=Object.values(TABS).flat();
+const IC={campagnes:'<path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1Z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/>',clients:'<circle cx="9" cy="8" r="3.2"/><path d="M3 19c.6-3.2 3-5 6-5s5.4 1.8 6 5"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14c1.6.7 2.6 2.4 3 5"/>',resultats:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',reglages:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/>'};
+const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
+
+{const mEl=document.querySelector('main');APP.forEach(id=>mEl.appendChild($('v-'+id)));const sn=document.createElement('div');sn.id='subnav';sn.className='subnav';sn.setAttribute('role','tablist');sn.hidden=true;mEl.prepend(sn)}
+let cfg=false;try{cfg=localStorage.getItem('onze_cfg')==='1'}catch(e){}
+const tabOf=v=>Object.keys(TABS).find(k=>k===v||TABS[k].includes(v));
+let prevTab=null;
+const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+const placeInd=()=>{const nav=$('nav'),ind=nav.querySelector('.ind'),cur=nav.querySelector('[aria-current=page]');if(!ind)return;if(!cur){ind.style.opacity=0;return}ind.style.opacity=1;ind.style.width=cur.offsetWidth+'px';ind.style.height=cur.offsetHeight+'px';ind.style.transform=`translate(${cur.offsetLeft}px,${cur.offsetTop}px)`};
+addEventListener('resize',()=>placeInd());addEventListener('load',()=>placeInd());try{document.fonts.ready.then(()=>placeInd())}catch(e){}setTimeout(()=>placeInd(),1500);
+const animIn=m=>{if(RM())return;m.querySelectorAll(':scope>section:not([hidden])').forEach((sec,si)=>{sec.classList.remove('anim');void sec.offsetWidth;sec.style.setProperty('--si',si);sec.classList.add('anim');let i=0;sec.querySelectorAll('.card').forEach(c=>{if(c.offsetParent!==null&&i<14){c.style.setProperty('--i',i++)}else c.style.setProperty('--i',14)})})};
+const countUp=el=>{const t=el.textContent,mm=t.match(/^([+−-]?)([\d\s\u202f\u00a0]+)(.*)$/);if(!mm||RM())return;const target=+mm[2].replace(/\D/g,'');if(!target)return;const t0=performance.now(),D=900;const f=x=>Math.round(x).toLocaleString('fr-FR');const step=now=>{const k=Math.min(1,(now-t0)/D),e=1-Math.pow(1-k,3);el.textContent=mm[1]+f(target*e)+mm[3];if(k<1)requestAnimationFrame(step);else el.textContent=t};requestAnimationFrame(step)};
+const growBars=()=>{if(RM())return;document.querySelectorAll('#v-bord .fill').forEach(b=>{const w=b.style.width;b.style.transition='none';b.style.width='0';void b.offsetWidth;b.style.transition='';requestAnimationFrame(()=>{b.style.width=w})});document.querySelectorAll('#v-bord .kpi .n').forEach(countUp)};
+const SUB={campagnes:[['objectifs','Créer',['objectifs']],['agent','Agent IA',['agent']],['news','Mon message',['news']],['hist','Historique',['hist']],['cal','Automatiques',['cal']]],
+ clients:[['contacts','Mes clients',['contacts']],['collecte','Récolter',['collecte']],['profils','Les profils',['profils']]],
+ reglages:[['niche','Mon commerce',['niche','activite']],['outils','Outils',['outils']],['shop','Connexions',['shop']]]};
+let prevSub=null;
+const subOf=(tab,v)=>{const L=SUB[tab];if(!L)return null;return L.find(g=>g[2].includes(v))||L[0]};
+$('subnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goto(b.dataset.v)});
+const show=v=>{if(v==='form')v='collecte';if(v==='app')v=cfg?'campagnes':'reglages';const tab=tabOf(v);$('guide').hidden=true;
+ const m=document.querySelector('main');m.className=tab?'app tab-'+tab:'';
+ const sg=tab?subOf(tab,v):null,vis=sg?sg[2]:tab?TABS[tab]:[v];
+ document.querySelectorAll('main>section').forEach(s=>s.hidden=!vis.includes(s.id.slice(2)));
+ const sn=$('subnav');sn.hidden=!sg;
+ if(sg){sn.innerHTML=SUB[tab].map(g=>`<button type="button" role="tab" data-v="${g[0]}" aria-selected="${g===sg}">${g[1]}</button>`).join('');const cur=sn.querySelector('[aria-selected=true]');cur&&cur.scrollIntoView({block:'nearest',inline:'center'})}
+ const subKey=sg?tab+':'+sg[0]:tab;
+ const nav=$('nav'),keys=Object.keys(TABS);
+ if(!nav.dataset.built){nav.dataset.built='1';nav.innerHTML='<span class="ind" aria-hidden="true"></span>'+keys.map(k=>`<button data-v="${k}">${icon(k)}<span class="tl">${TL[k]}</span><span class="ts">${TS[k]}</span></button>`).join('')}
+ nav.hidden=!tab;nav.querySelectorAll('button').forEach(b=>{if(b.dataset.v===tab)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ placeInd();
+ const ni=keys.indexOf(tab),dir=prevTab==null||ni===prevTab?0:(ni>prevTab?1:-1);
+ if(tab&&ni===prevTab&&subKey!==prevSub){const L=SUB[tab]||[],a=L.findIndex(g=>tab+':'+g[0]===prevSub),b2=L.findIndex(g=>g===sg);m.style.setProperty('--dx',(b2>a?1:-1)*28+'px');animIn(m)}
+ if(tab&&ni!==prevTab){m.style.setProperty('--dx',dir*28+'px');animIn(m);const btn=nav.querySelector(`[data-v="${tab}"]`);btn&&(btn.classList.remove('pop'),void btn.offsetWidth,btn.classList.add('pop'));if(tab==='resultats')setTimeout(growBars,60)}
+ if(!tab)animIn(m);
+ prevTab=ni;prevSub=subKey;
+ $('demoL').hidden=!tab;document.body.classList.toggle('inapp',!!tab);
+ scrollTo(0,0)};
+const goto=v=>{if(location.hash==='#'+v)show(v);else location.hash=v};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goto(b.dataset.v)});
+let standalone=false;try{standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+if(standalone&&!location.hash)history.replaceState(null,'','#app');
+try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+$('cfgDone').onclick=()=>{cfg=true;try{localStorage.setItem('onze_cfg','1')}catch(x){};goto('campagnes')};
+const route=()=>{const h=location.hash.slice(1);show(['app','charte','form',...Object.keys(TABS),...APP].includes(h)?h:'app')};
+addEventListener('hashchange',route);
+{const sp=$('splash');let seen=false;try{seen=sessionStorage.getItem('onze_splash')==='1';sessionStorage.setItem('onze_splash','1')}catch(e){}
+ if(seen||RM())sp.remove();else setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},1300)}
+
+/* dashboard */
+const renderBord=()=>{
+ const withD=C.filter(c=>c.d).length,pct=Math.round(withD/C.length*100);
+ $('kpis').innerHTML=[[C.length,'contacts','+3 cette semaine'],[pct+' %','avec date d’anniversaire','objectif 40 %'],['+38 %','de clics vs version classique','dernier test A/B'],['1 240 €','de ventes attribuées','décembre']]
+  .map(([n,l,d])=>`<div class="card kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div><div class="d">${esc(d)}</div></div>`).join('');
+ const cnt={};C.forEach(c=>{const k=num(c.d);cnt[k]=(cnt[k]||0)+1});
+ const max=Math.max(...Object.values(cnt));
+ $('dist').innerHTML=KEYS.filter(k=>cnt[k]).map(k=>`<div class="row"><span class="pill ${k?'':'none'}">${VM==='style'?'':k||'—'}</span><div><div class="muted" style="font-size:13px">${esc(lab(k))}</div><div class="track"><div class="fill ${cnt[k]===max?'top':''}" style="width:${cnt[k]/max*100}%"></div></div></div><span>${cnt[k]}</span></div>`).join('');
+ $('ab').innerHTML=[['Ouvertures',52,41],['Clics',11.2,8.1],['Achats',3.4,2.2]].map(([l,a,b])=>`<div><div class="muted" style="font-size:13px">${l}</div><div class="row" style="grid-template-columns:110px minmax(0,1fr) 52px"><span style="font-size:13px">Personnalisé</span><div class="track"><div class="fill top" style="width:${a/60*100}%"></div></div><span>${a} %</span></div><div class="row" style="grid-template-columns:110px minmax(0,1fr) 52px"><span style="font-size:13px">Classique</span><div class="track"><div class="fill" style="width:${b/60*100}%"></div></div><span>${b} %</span></div></div>`).join('');
+ const sc={};C.forEach(c=>{const g=seg(c);sc[g]=(sc[g]||0)+1});const sm=Math.max(...Object.values(sc));
+ $('segd').innerHTML=SEGK.filter(g=>sc[g]).map(g=>`<div class="row" style="grid-template-columns:110px minmax(0,1fr) 40px"><span style="font-size:13px">${SEG[g][0]}</span><div class="track"><div class="fill ${sc[g]===sm?'top':''}" style="width:${sc[g]/sm*100}%"></div></div><span>${sc[g]}</span></div>`).join('');
+ const h=new Date().getHours();$('bordTitle').textContent='Vos résultats';
+};
+
+/* contacts */
+const fpOpts=()=>{const v=$('fp').value;$('fp').innerHTML='<option value="">Tous les profils</option>'+KEYS.map(k=>`<option value="${k}">${VM==='style'?STY[k]:k?k+' · '+P[k].n:'Sans date'}</option>`).join('');$('fp').value=v};fpOpts();
+$('fs').innerHTML='<option value="">Tous les comportements</option>'+SEGK.map(g=>`<option value="${g}">${SEG[g][0]}</option>`).join('');$('fs').addEventListener('change',()=>renderC());
+const renderC=()=>{
+ const q=$('q').value.toLowerCase(),f=$('fp').value,fs=$('fs').value;
+ $('tb').innerHTML=C.filter(c=>(c.n+c.e).toLowerCase().includes(q)&&(f===''||num(c.d)==f)&&(fs===''||seg(c)===fs)).map(c=>{const k=num(c.d);return `<tr><td data-l="Nom">${esc(c.n)}</td><td data-l="Email">${esc(c.e)}</td><td data-l="Anniversaire">${c.d?esc(fmt(c.d)):'<span class="hint">à compléter</span>'}</td><td data-l="Profil">${pill(k)}</td><td data-l="Comportement">${SEG[seg(c)][0]}<br><span class="hint">${c.a} achat${c.a>1?'s':''} · dernier il y a ${c.l} j · panier ${c.p||'—'} €</span></td><td data-l="En ce moment">${c.d?(()=>{const y=cyc(c.d),b=bestDay(c.d);return `<span class="hint">Année ${y.an} · ${esc(CY[y.an][0])}<br>Mois ${y.mo} · ${esc(CY[y.mo][0])}<br>Meilleur jour d’envoi : ${jfmt(b)}</span>`})():''}</td>${MS&&MS.includes('parler')?`<td class="hint" data-l="Lui parler">${esc(P[k].a)}</td>`:''}</tr>`}).join('')||'<tr><td colspan="5" class="hint">Aucun contact.</td></tr>';
+};
+$('q').addEventListener('input',renderC);$('fp').addEventListener('change',renderC);
+
+/* newsletter */
+let V=[];
+const emH=v=>`<div class="fr">De : ${esc(biz())} · à l'instant</div><div class="ob">${esc(v.s)}</div><div class="bd">${esc(v.b).replace(/\n/g,'<br>')}</div>`;
+const tg=()=>{const v=$('tgt').value;return v?C.filter(c=>seg(c)===v):C};
+const counts=()=>{const c={};tg().forEach(x=>{const k=num(x.d);c[k]=(c[k]||0)+1});return c};
+const renderV=()=>{
+ const c=counts();
+ $('vers').innerHTML=V.map((v,i)=>`<article class="ver"><h3><span>${v.k?(VM==='style'?'Style '+esc(STY[v.k]):'Profil '+v.k+' · '+esc(P[v.k].n)):'Version neutre'}</span><span class="hint">${c[v.k]||0} contact${(c[v.k]||0)>1?'s':''}</span></h3><div class="who">${esc(P[v.k].a)}</div><div class="em" id="em${i}">${emH(v)}</div><details><summary>Modifier cette version</summary><input aria-label="Objet" data-i="${i}" data-f="s" value="${esc(v.s)}"><textarea aria-label="Texte" data-i="${i}" data-f="b">${esc(v.b)}</textarea></details></article>`).join('');
+ $('vhint').textContent=V.length?'Faites défiler les versions. Chaque champ est modifiable.':'Cliquez sur « Générer » pour voir les versions.';
+ $('send').disabled=!V.length;
+};
+$('vers').addEventListener('input',e=>{const t=e.target,i=t.dataset.i;if(i){V[i][t.dataset.f==='s'?'s':'b']=t.value;$('em'+i).innerHTML=emH(V[i])}});
+const fallback=(s,b)=>KEYS.map(k=>{const[h,c]=FB[k];if(!k)return{k,s,b};const lines=b.split('\n');const hi=lines.findIndex(l=>l.trim()&&!/^bonjour/i.test(l.trim()));if(hi>-1)lines.splice(hi,0,h);return{k,s:h.replace(/[:?]$/,'').trim()+' · '+s,b:lines.join('\n').replace(/\n*([^\n]*)$/,`\n\n${c}\n\n$1`)}});
+let sample=null;
+window.claude?.use?.('sample').then(x=>{sample=x}).catch(()=>{});
+$('cform').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const s=$('subj').value.trim(),b=$('body').value.trim(),tone=$('tone').value;
+ if(!s||!b)return;
+ $('gen').disabled=true;$('sent').innerHTML='';
+ if(sample){
+  $('gstat').textContent='Claude réécrit votre message…';
+  try{
+   const prompt=`Tu es rédacteur pour un professionnel (${NI[NK].l}, « ${biz()} »). Réécris ce message (${$('mtype').value}) en 12 versions, une par profil client. Règles : même offre, mêmes produits, même prix, mêmes faits ; ne jamais mentionner la numérologie, un nombre de profil ou un trait de personnalité ; changer seulement l'objet, l'accroche et le ton. Ton de la marque : ${tone}. Longueur proche de l'original. Français.
+Clients ciblés : ${$('tgt').value?SEG[$('tgt').value][0]+' (consigne : '+SEG[$('tgt').value][1]+')':'tous les clients'}.
+Profils (clé : ce qui touche ce client) :
+${KEYS.map(k=>k+' : '+P[k].a).join('\n')}
+Pour la clé 0, renvoie le message d'origine légèrement poli.
+Objet : ${s}
+Texte :
+${b}
+Réponds uniquement en JSON : [{"k":1,"s":"objet","b":"texte"}, ...] avec les 12 clés 1,2,3,4,5,6,7,8,9,11,22,0.`;
+   const r=await sample.json(prompt,{modelTier:'default'});
+   const arr=Array.isArray(r)?r:(r?.versions||[]);
+   V=KEYS.map(k=>{const f=arr.find(x=>+x.k===k);return f?{k,s:String(f.s||s),b:String(f.b||b)}:fallback(s,b).find(x=>x.k===k)});
+   $('gstat').textContent='12 versions prêtes.';
+  }catch(err){V=fallback(s,b);$('gstat').textContent=err?.code==='rate_limited'?'Limite atteinte : versions de démonstration affichées.':'Versions de démonstration affichées.'}
+ }else{V=fallback(s,b);$('gstat').textContent='Versions de démonstration (réécriture par IA disponible dans l’app Claude).'}
+ $('gen').disabled=false;renderV();
+});
+$('prev').onclick=()=>$('vers').scrollBy({left:-340,behavior:'smooth'});
+$('next').onclick=()=>$('vers').scrollBy({left:340,behavior:'smooth'});
+$('send').onclick=()=>{
+ const T=tg(),n=T.length,ab=$('abt').checked?Math.round(n*.1):0;
+ let spread='';if($('bdy').checked){const days={};T.filter(c=>c.d).forEach(c=>{const k=jfmt(bestDay(c.d));days[k]=(days[k]||0)+1});spread=' Envois étalés : '+Object.entries(days).map(([k,v])=>`${k} (${v})`).join(', ')+'.'}
+ const ex=T.find(c=>c.d);const tc=$('tch').checked&&ex?` Exemple de phrase du moment pour ${esc(ex.n)} : « ${esc(CY[cyc(ex.d).mo][1])} »`:'';
+ $('sent').innerHTML=`<div class="toast"><b>Envoi simulé.</b> ${n-ab} contacts reçoivent la version de leur profil${ab?`, ${ab} reçoivent la version classique pour le test A/B`:''}.${spread}${tc}</div>`;
+};
+$('nAll').textContent=C.length;
+let HIST=[];
+const dAgo=n=>{const x=today();x.setDate(x.getDate()-n);return x};
+const fmtD=x=>x.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const histSeed=()=>{const m=NI[NK].m,n=C.length;return [
+ {d:dAgo(-3),t:'Préparer '+(nextEvent()?nextEvent().n:'un temps fort'),c:'Mail',n,st:'plan',r:'Programmée'},
+ {d:dAgo(0),t:'Brouillon : nouveauté',c:'Mail',n:0,st:'draft',r:'—'},
+ {d:dAgo(6),t:m[0][0],c:'SMS',n,st:'sent',r:'48 % d’ouverture · 6 ventes'},
+ {d:dAgo(19),t:'Faire revenir les absents',c:'SMS',n:C.filter(c=>seg(c)==='relancer').length,st:'sent',r:'3 clients revenus'},
+ {d:dAgo(33),t:(m[1]||m[0])[0],c:'Mail',n,st:'sent',r:'41 % d’ouverture · 4 ventes'}]};
+const renderHist=()=>{const L=[...HIST,...histSeed()];$('hb').innerHTML=L.map(h=>`<tr><td>${fmtD(h.d)}</td><td><b>${esc(h.t)}</b></td><td>${h.c}</td><td>${h.n||'—'}</td><td><span class="st ${h.st}">${h.st==='sent'?'Envoyée':h.st==='plan'?'Programmée':'Brouillon'}</span></td><td class="hint">${esc(h.r)}</td></tr>`).join('')};
+$('send').addEventListener('click',()=>{const T=tg();HIST.unshift({d:today(),t:$('mtype').value.replace(/^Campagne : /,''),c:/sms/i.test($('mtype').value)||$('body').value.length<320?'SMS':'Mail',n:T.length,st:'sent',r:'Envoi en cours'});renderHist()});
+
+/* formulaire client */
+$('sform').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('sn').value.trim(),em=$('se').value.trim(),d=$('sd').value;
+ C.unshift({n,e:em,d,a:1,l:0,p:0});save();renderAll();
+ $('sok').innerHTML=`<div class="ok">Merci ${esc(n)}, c'est noté ! Votre cadeau vous attend pour votre anniversaire.</div><small style="color:#7d6c84">Côté commerçant : contact ajouté${d?', profil '+num(d)+' calculé en coulisses':', sans date (version neutre)'}.</small>`;
+ e.target.reset();
+});
+
+/* calendrier */
+const renderCal=()=>{
+ const t=new Date(),y=t.getFullYear(),ev=[];
+ C.filter(c=>c.d).forEach(c=>{const[,m,j]=c.d.split('-').map(Number);let nd=new Date(y,m-1,j);if(nd<new Date(y,t.getMonth(),t.getDate()))nd=new Date(y+1,m-1,j);const diff=(nd-t)/864e5;if(diff<45)ev.push({dt:nd,t:`Anniversaire de ${c.n}`,s:`Message + code cadeau, dans le ton du profil ${num(c.d)} (${P[num(c.d)].n})`,tag:'auto'})});
+ ev.push({dt:new Date(y+1,0,2),t:'Vœux de nouvelle année',s:'12 versions, chacune calée sur la nouvelle année personnelle du client, sans la nommer',tag:'à valider'});
+ ev.push({dt:new Date(y+1,0,8),t:'Relance des contacts sans date',s:`${C.filter(c=>!c.d).length} contacts : « Complétez votre date pour recevoir votre cadeau »`,tag:'auto'});
+ ev.push({dt:new Date(y+1,1,2),t:'Saint-Valentin',s:'Idées cadeaux, angle adapté à chaque profil',tag:'à valider'});
+ ev.sort((a,b)=>a.dt-b.dt);
+ $('tl').innerHTML=ev.map(x=>`<div class="ev"><div class="dt">${x.dt.getDate()}<small>${['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'].at(x.dt.getMonth())}</small></div><div><b>${esc(x.t)}</b><span class="tag">${esc(x.tag)}</span><div class="muted">${esc(x.s)}</div></div></div>`).join('');
+};
+
+/* profils */
+const PR=[
+ [1,'Le pionnier','Être le premier, l’exclusivité, décider vite.','Les messages trop longs, faire comme tout le monde.','En avant-première, rien que pour vous.'],
+ [2,'Le partenaire','Le lien, la douceur, faire plaisir aux autres.','La pression, un ton trop vendeur.','Une jolie idée à offrir à quelqu’un qui compte.'],
+ [3,'Le créatif','La joie, les couleurs, le plaisir.','Le ton technique et sérieux.','Un peu de couleur dans votre semaine !'],
+ [4,'Le concret','Les faits, la qualité, les garanties.','Les promesses floues, l’exagération.','Cire 100 % végétale, 50 heures de combustion.'],
+ [5,'L’aventurier','La nouveauté, la liberté, le choix.','L’engagement, la routine.','Envie de changer d’air ? Trois nouveautés à tester.'],
+ [6,'Le protecteur','La famille, le foyer, la confiance.','La froideur, le ton commercial.','Pour des soirées douces à la maison, en famille.'],
+ [7,'Le chercheur','Le sens, le calme, la qualité.','L’excès d’enthousiasme, le matraquage.','Un moment rien qu’à vous.'],
+ [8,'Le stratège','La valeur, la réussite, l’efficacité.','Les détours, les gadgets.','Le meilleur rapport qualité-prix de la saison.'],
+ [9,'L’humaniste','La générosité, l’engagement, l’artisanat.','La superficialité, le « vite fait ».','Fabriqué à la main, avec soin.'],
+ [11,'L’inspiré','L’intuition, l’inspiration, le ressenti.','Les argumentaires pleins de chiffres.','Celle qui vous appelle.'],
+ [22,'Le visionnaire','Les projets, construire du durable.','Le court terme, l’improvisation.','Construisez votre rituel pour toute l’année.'],
+ [0,'Sans date','Le client n’a pas donné sa date.','—','Il reçoit la version standard de votre message.']
+];
+PR.forEach(([n,t])=>{P[n].n=t});
+const renderProf=()=>{$('prof').innerHTML=PR.map(([n,t,a,r,e])=>`<div class="card pc"><div class="hd"><div class="nb ${n>9?'m':''}">${n||'—'}</div><div><h2 style="font-size:19px">${esc(VM==='style'?STY[n]:t)}</h2>${VM==='style'?`<div class="muted" style="font-size:12px">${n?'profil numérologique : '+esc(t):'pas de date'}</div>`:n>9?'<div class="muted" style="font-size:12px">nombre maître</div>':''}</div></div><dl><dt>Ce qui le touche</dt><dd>${esc(a)}</dd>${n?`<dt>Ce qui le refroidit</dt><dd>${esc(r)}</dd><dt>Exemple d’accroche</dt><dd class="ex">« ${esc(e)} »</dd>`:`<dt>Ce qui se passe</dt><dd>${esc(e)}</dd>`}</dl></div>`).join('');};renderProf();
+const calc=()=>{const v=$('calcD').value;if(!v){$('calcR').textContent='';$('calcS').innerHTML='';return}
+ const [yy,mm,dd]=v.split('-');const ds=[...(dd+mm+yy)];let s=ds.reduce((a,b)=>a+ +b,0);const st=[`Date : <b>${dd}/${mm}/${yy}</b>`,`${ds.join(' + ')} = <b>${s}</b>`];
+ while(s>9&&s!==11&&s!==22){const d2=[...String(s)];s=d2.reduce((a,b)=>a+ +b,0);st.push(`${d2.join(' + ')} = <b>${s}</b>`)}
+ if(s===11||s===22)st.push(`On s’arrête : <b>${s}</b> est un nombre maître`);
+ const p=PR.find(x=>x[0]===s);$('calcR').textContent=s+' · '+(VM==='style'?STY[s]:p[1]);$('calcS').innerHTML=st.map(x=>`<li>${x}</li>`).join('');
+ const y=cyc(v),t=today();$('calcC').innerHTML=`<b>Aujourd'hui (${t.getDate()}/${t.getMonth()+1}/${t.getFullYear()})</b><ol style="margin-top:6px"><li>Année personnelle : <b>${dd} + ${mm} + ${t.getFullYear()}</b> → <b>${y.an}</b> · ${esc(CY[y.an][0])}</li><li>Mois personnel : ${y.an} + ${t.getMonth()+1} → <b>${y.mo}</b> · ${esc(CY[y.mo][0])}</li><li>Jour personnel : ${y.mo} + ${t.getDate()} → <b>${y.jo}</b> · ${esc(CY[y.jo][0])}</li></ol><p class="muted" style="margin:8px 0 0">Phrase du moment : « ${esc(CY[y.mo][1])} »<br>Meilleur jour d'envoi cette semaine : ${jfmt(bestDay(v))}</p>`};
+$('cyc').innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<div class="card pc" style="background:var(--bg)"><div class="hd"><div class="nb">${n}</div><h2 style="font-size:18px">${esc(CY[n][0])}</h2></div><div class="ex">« ${esc(CY[n][1])} »</div></div>`).join('');
+$('calcD').addEventListener('input',calc);calc();
+
+/* métier */
+
+const MODS=[
+ ['news','Newsletter et mails','Une annonce, une promo, une invitation, réécrite pour chaque client.',['Newsletter','Les nouveautés du moment',"Bonjour,\n\nVoici les nouveautés du moment chez {biz}. Passez nous voir ou répondez à ce message pour en savoir plus.\n\nÀ bientôt."]],
+ ['sms','SMS et WhatsApp','Messages courts, idéaux pour les commerces de proximité.',['SMS','SMS',"Bonjour, -10 % sur tout ce week-end chez {biz}. À bientôt !"]],
+ ['fiche','Fiches produits','La description d’un produit adaptée au visiteur sur votre site.',['Fiche produit','Bougie Bois fumé 200 g',"Bougie coulée à la main en cire de soja, mèche en coton. 50 heures de combustion. Notes de cèdre, vétiver et bois brûlé. Prix : 29 €."]],
+ ['devis','Devis et relances','Le message qui accompagne vos devis, et la relance si pas de réponse.',['Envoi de devis','Votre devis',"Bonjour,\n\nVous trouverez ci-joint notre devis. Je reste disponible pour en parler.\n\nBonne journée."]],
+ ['rdv','Rappels de rendez-vous','Rappel la veille, dans le bon ton pour chaque client.',['Rappel de rendez-vous','Rappel : votre rendez-vous demain',"Bonjour,\n\nPetit rappel : votre rendez-vous chez {biz} est prévu demain à 10 h. En cas d'empêchement, prévenez-nous.\n\nÀ demain."]],
+ ['panier','Relances de panier','Pour les clients qui n’ont pas finalisé leur commande.',['Relance de panier','Votre panier vous attend',"Bonjour,\n\nVous avez laissé un article dans votre panier. Il est encore disponible.\n\nÀ bientôt."]],
+ ['anniv','Anniversaires automatiques','Un message et une offre le jour J, sans rien faire.',['Anniversaire','Joyeux anniversaire !',"Bonjour,\n\nToute l'équipe de {biz} vous souhaite un joyeux anniversaire. Voici -15 % sur votre prochain achat, valable un mois.\n\nBelle journée."]],
+ ['suivi','Suivi client','Prendre des nouvelles après un achat, un soin ou une visite.',['Message de suivi','Des nouvelles ?',"Bonjour,\n\nNous espérons que tout va bien depuis votre passage chez {biz}. N'hésitez pas à nous dire si vous avez une question.\n\nÀ bientôt."]],
+ ['avis','Demandes d’avis','Demander un avis en ligne au bon moment, avec les bons mots.',['Demande d’avis','Votre avis compte',"Bonjour,\n\nMerci pour votre confiance. Si vous êtes satisfait, un petit avis en ligne nous aiderait beaucoup.\n\nMerci d'avance."]],
+ ['parler','Fiche « comment lui parler »','En boutique ou au téléphone : le ton à adopter avec chaque client.',null]
+];
+let MS=null;try{MS=JSON.parse(localStorage.getItem('onze_m')||'null')}catch(e){}
+let MSG=[];
+const buildMsgs=()=>{MSG=[];const rk=NI[NK].r;[...MODS].sort((a,b)=>{const i=rk.indexOf(a[0]),j=rk.indexOf(b[0]);return (i<0?99:i)-(j<0?99:j)}).forEach(([id,,,g])=>{if(!g||!MS.includes(id))return;const own=NI[NK].m.filter(m=>m[1]===id);(own.length?own:[[g[0],id,g[1],g[2]]]).forEach(m=>MSG.push([m[0],m[2].replace(/\{biz\}/g,biz()),m[3].replace(/\{biz\}/g,biz())]))});
+ $('mtype').innerHTML=MSG.length?MSG.map(m=>`<option>${esc(m[0])}</option>`).join(''):'<option>Aucun outil de message choisi</option>';
+ if(MSG.length)fillMsg(0);else{$('subj').value='';$('body').value=''}};
+const fillMsg=i=>{const m=MSG[i];if(!m)return;$('subj').value=m[1];$('body').value=m[2]};
+const price=()=>{const n=MS.length;return n<=3?29:n<=6?49:79};
+const renderMods=()=>{$('mods').innerHTML=MODS.map(([id,l,d])=>`<label class="card mod ${MS.includes(id)?'sel':''}"><input type="checkbox" data-mod="${id}" ${MS.includes(id)?'checked':''}><div><b>${esc(l)}</b>${NI[NK].r.includes(id)?' <span class="tag">conseillé</span>':''}<div class="muted">${esc(d)}</div></div></label>`).join('');
+ $('modSum').innerHTML=`<b>${MS.length} outil${MS.length>1?'s':''} choisi${MS.length>1?'s':''}</b> · estimation <b>${price()} € par mois</b>`;
+ $('tbTalk').hidden=!MS.includes('parler')};
+$('mods').addEventListener('change',e=>{const id=e.target.dataset.mod;if(!id)return;MS=e.target.checked?[...MS,id]:MS.filter(x=>x!==id);try{localStorage.setItem('onze_m',JSON.stringify(MS))}catch(x){};renderMods();buildMsgs();V=[];renderV();renderC()});
+$('modRec').onclick=()=>{MS=[...NI[NK].r];try{localStorage.setItem('onze_m',JSON.stringify(MS))}catch(x){};renderMods();buildMsgs();renderC()};
+const setNiche=(k,go)=>{const changed=k!==NK;NK=k;try{localStorage.setItem('onze_n',k)}catch(e){}
+ if(!Array.isArray(MS)||(changed&&go))MS=[...NI[k].r];try{localStorage.setItem('onze_m',JSON.stringify(MS))}catch(e){}
+ buildMsgs();V=[];$('sent').innerHTML='';$('gstat').textContent='';
+ $('demoL').textContent='Démo · '+biz()+' (fictif)';$('modNiche').textContent=NI[k].l;renderNiche();renderMods();renderAll();renderV();initAgent();setFT(FK);PBK=null;renderPB();if(go)goto('activite')};
+$('mtype').addEventListener('change',e=>fillMsg(e.target.selectedIndex));
+const renderNiche=()=>{$('niches').innerHTML=Object.entries(NI).map(([k,n])=>`<div class="card shop"><div class="top"><div class="ico" style="background:${n.c}">${esc(n.l[0])}</div><div><h3>${esc(n.l)}</h3><div class="muted">${esc(n.d)}</div></div></div><div class="muted">Messages : ${n.m.map(m=>esc(m[0])).join(', ')}</div>${k===NK?`<button class="btn ghost" data-pick="${k}">Choisi · continuer</button>`:`<button class="btn" data-pick="${k}">Choisir</button>`}</div>`).join('')};
+$('niches').addEventListener('click',e=>{const k=e.target.dataset.pick;if(k)setNiche(k,true)});
+
+/* agent IA */
+const ACT={
+ boutique:"Atelier Lueur : bougies artisanales en cire de soja, coulées à la main en Touraine.\nProduits : bougie 200 g (29 €), bougie 400 g (45 €), fondants (9 €), coffrets cadeaux (55 €).\nEn stock en ce moment : beaucoup de bougies Bois fumé.\nClientèle : surtout des femmes de 25 à 55 ans, beaucoup d'achats cadeaux.\nTon : chaleureux, vouvoiement.",
+ artisan:"Menuiserie Duval : menuisier-agenceur près de Blois.\nProduits : cuisines sur mesure (à partir de 6 000 €), dressings (à partir de 2 500 €), escaliers, parquets.\nDélai moyen : 6 semaines. Créneaux libres en février.\nClients : particuliers propriétaires.\nTon : sérieux et proche, vouvoiement.",
+ beaute:"Institut Sakura : institut de beauté d'inspiration japonaise.\nSoins : Kobido visage (75 €), massage relaxant (60 €), épilations, onglerie.\nCarte de fidélité : 10e soin offert.\nCréneaux souvent libres le mardi.\nTon : doux et zen, vouvoiement.",
+ immo:"Agence Les Tilleuls : agence immobilière près de Tours.\nServices : vente de maisons et d'appartements, estimation gratuite, gestion locative.\n40 biens en portefeuille, dont 8 maisons familiales.\nTon : rassurant et professionnel, vouvoiement.",
+ coach:"Cabinet Équilibre : sophrologue et coach bien-être.\nOffres : séance individuelle (55 €), atelier de groupe (35 €), programme anti-stress en 6 séances (300 €).\nPlaces libres dans l'atelier de janvier.\nTon : bienveillant, vouvoiement.",
+ gite:"Le Mas des Oliviers : gîte et 3 chambres d'hôtes en Provence.\nNuit à partir de 95 €, petit-déjeuner maison, piscine.\nHaute saison de juin à septembre, beaucoup de disponibilités en mars et avril.\nTon : chaleureux, vouvoiement.",
+ quartier:"Fleurs de Margot : fleuriste de quartier.\nProduits : bouquets (25 à 60 €), plantes, compositions pour mariages et deuils, livraison dans le quartier.\nEn ce moment : beaucoup trop d'hortensias en stock.\nOuvert du mardi au dimanche matin.\nTon : souriant, vouvoiement."
+};
+const CHIPS={
+ boutique:["J'ai trop de bougies Bois fumé, fais-moi une campagne mail","Prépare une offre pour la Saint-Valentin"],
+ artisan:["J'ai des créneaux libres en février, aide-moi à les remplir","Relance les clients qui n'ont pas répondu à leur devis"],
+ beaute:["Mes mardis sont vides, fais une campagne SMS","Propose une offre pour la carte de fidélité"],
+ immo:["Je cherche des maisons à vendre dans le secteur","Annonce une nouvelle maison familiale à mes contacts"],
+ coach:["Il reste des places dans l'atelier de janvier, remplis-le","Propose une campagne pour le programme anti-stress"],
+ gite:["Remplis mes chambres en mars et avril","Prépare un message pour fidéliser les anciens clients"],
+ quartier:["J'ai trop d'hortensias, fais-moi une campagne SMS à tous mes contacts","Une idée pour la fête des grands-mères"]
+};
+const actKey=()=>'onze_act_'+NK;
+const getAct=()=>{try{return localStorage.getItem(actKey())||ACT[NK]}catch(e){return ACT[NK]}};
+$('act').addEventListener('input',e=>{$('act2').value=e.target.value;try{localStorage.setItem(actKey(),e.target.value)}catch(x){}});
+$('act2').addEventListener('input',e=>{$('act').value=e.target.value;try{localStorage.setItem(actKey(),e.target.value)}catch(x){}});
+let H=[],CAMPS=[];
+const EVENTS=[[1,1,'le Nouvel an'],[2,14,'la Saint-Valentin'],[3,1,'la fête des grands-mères'],[5,31,'la fête des mères'],[6,21,'la fête des pères'],[9,1,'la rentrée'],[11,27,'le Black Friday'],[12,25,'Noël']];
+const nextEvent=()=>{const t=today();for(let y=t.getFullYear();y<=t.getFullYear()+1;y++)for(const[m,d,n]of EVENTS){const x=new Date(y,m-1,d);if(x>t)return{x,n,days:Math.round((x-t)/864e5)}}};
+const stats=()=>{const t=today(),noD=C.filter(c=>!c.d).length;let bd=0;const mo={};const pr={};
+ C.filter(c=>c.d).forEach(c=>{const[,m,j]=c.d.split('-').map(Number);let x=new Date(t.getFullYear(),m-1,j);if(x<t)x=new Date(t.getFullYear()+1,m-1,j);if((x-t)/864e5<=30)bd++;const y=cyc(c.d);mo[y.mo]=(mo[y.mo]||0)+1;const k=num(c.d);pr[k]=(pr[k]||0)+1});
+ const top=Object.entries(mo).sort((a,b)=>b[1]-a[1])[0];return{n:C.length,noD,bd,topMo:top?+top[0]:null,topN:top?top[1]:0,pr}};
+const renderIdeas=()=>{const s=stats(),ev=nextEvent(),L=[];
+ if(ev)L.push([`${ev.n[0].toUpperCase()+ev.n.slice(1)} dans ${ev.days} jours`,`Prépare une campagne pour ${ev.n}, adaptée à mon activité`]);
+ if(s.bd)L.push([`${s.bd} anniversaire${s.bd>1?'s':''} dans les 30 jours`,`Prépare le message d'anniversaire pour mes ${s.bd} clients qui fêtent leur anniversaire ce mois-ci`]);
+ if(s.topMo)L.push([`${s.topN} clients en mois « ${CY[s.topMo][0]} »`,`Beaucoup de mes clients sont en mois personnel « ${CY[s.topMo][0]} ». Propose une campagne qui colle à ce moment`]);
+ if(s.noD)L.push([`${s.noD} contacts sans date d'anniversaire`,`Fais un message pour que mes ${s.noD} contacts sans date me donnent leur date d'anniversaire`]);
+ $('ideas').innerHTML=L.map(([t,q])=>`<button class="idea" data-q="${esc(q)}"><b>${esc(t)}</b><span class="muted">${esc(q)}</span></button>`).join('')};
+$('ideas').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+const renderChips=()=>{$('chips').innerHTML=[...CHIPS[NK],'Comment récupérer les emails de mes clients ?','Que me conseilles-tu cette semaine ?'].map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')};
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+const campH=(c,i)=>`<div class="camp"><div class="meta"><span class="tag">${esc(c.canal||'Mail')}</span><span class="tag">${esc(c.cible||'Tous les contacts')}</span>${c.jour?`<span class="tag">${esc(c.jour)}</span>`:''}</div><b>${esc(c.titre||'Campagne')}</b>${c.objet?`<div class="muted" style="margin-top:4px">Objet : ${esc(c.objet)}</div>`:''}<div class="tx">${esc(c.texte||'')}</div>${c.pourquoi?`<div class="muted" style="font-size:13px">${esc(c.pourquoi)}</div>`:''}<div class="actions" style="margin-top:10px"><button class="btn" data-camp="${i}">Préparer les 12 versions</button></div></div>`;
+const renderMsgs=()=>{$('msgs').innerHTML=H.map(m=>m.role==='user'?`<div class="bub me">${esc(m.text)}</div>`:`<div class="bub ai"><div class="who">Agent Onze</div>${m.wait?'<span class="dots">Je réfléchis</span>':esc(m.text)}${m.camp!=null?campH(CAMPS[m.camp],m.camp):''}${m.idees&&m.idees.length?`<div class="chips" style="flex-wrap:wrap">${m.idees.map(q=>`<button class="chip" data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>`:''}</div>`).join('');$('msgs').scrollTop=1e9};
+$('msgs').addEventListener('click',e=>{const q=e.target.closest('[data-q]');if(q){ask(q.dataset.q);return}const b=e.target.closest('[data-camp]');if(!b)return;const c=CAMPS[+b.dataset.camp];
+ const o=document.createElement('option');o.textContent='Campagne : '+(c.titre||'agent');$('mtype').prepend(o);$('mtype').selectedIndex=0;
+ $('subj').value=c.objet||c.titre||'';$('body').value=c.texte||'';goto('news');
+ setTimeout(()=>{const f=$('cform');f.requestSubmit?f.requestSubmit():f.dispatchEvent(new Event('submit',{cancelable:true}))},150)});
+const greet=()=>{const s=stats();H=[{role:'ai',text:`Bonjour ! Je suis l'agent de ${biz()}. Je connais vos ${s.n} contacts, vos produits et le rythme de chacun de vos clients.\n\nDites-moi ce que vous voulez vendre ou annoncer, et je vous prépare la campagne : le message, les clients à toucher et le bon moment.`}];CAMPS=[];renderMsgs()};
+const ctx=()=>{const s=stats(),ev=nextEvent(),t=today();return `Tu es l'agent IA intégré à Onze, un CRM pour professionnels. Tu travailles pour : ${NI[NK].l}, « ${biz()} ».
+Ce que tu sais de l'activité (fourni par le professionnel) :
+${$('act').value}
+Outils activés : ${MODS.filter(m=>MS.includes(m[0])).map(m=>m[1]).join(', ')}.
+Contacts : ${s.n} au total (comportement : ${SEGK.map(g=>SEG[g][0]+' '+C.filter(c=>seg(c)===g).length).join(', ')}), ${s.noD} sans date d'anniversaire, ${s.bd} anniversaires dans les 30 jours. Mois personnel le plus fréquent chez les clients : ${s.topMo?s.topMo+' ('+CY[s.topMo][0]+')':'inconnu'}.
+Date du jour : ${t.toLocaleDateString('fr-FR')}. Prochain temps fort : ${ev?ev.n+' dans '+ev.days+' jours':'aucun'}.
+Fonctionnement d'Onze : chaque campagne que tu proposes est ensuite réécrite en 12 versions selon le profil numérologique de chaque client, avec une phrase adaptée à son mois personnel et un envoi au meilleur jour selon son jour personnel. Les clients ne savent pas que c'est de la numérologie. Si le professionnel demande comment récupérer des contacts, propose des idées concrètes de collecte (QR code en caisse, carte de fidélité sans papier, avis satisfaction, jeu concours, guide offert) adaptées à son métier, sans campagne (campagne: null). Tu peux aussi cibler par comportement d'achat (nouveaux, occasionnels, fidèles, VIP, à relancer) : indique-le dans « cible ».
+Règles : réponds en français, en vouvoyant le professionnel, de façon courte et concrète. N'invente pas de prix, de stock ou de promotion qui ne figurent pas dans l'activité ou la demande ; si une information manque, propose une valeur entre crochets à compléter, par ex. [-20 %], ou pose une question. Le texte du message destiné aux clients ne parle jamais de numérologie, de profil ou de nombre. Un SMS fait moins de 300 caractères et se termine par « STOP au [numéro] ». Ne promets jamais de résultat.`};
+let busy=false;
+const fallback2=(q,pb)=>{if(pb){const s=stats(),T=pb.k==='retour'?C.filter(c=>seg(c)==='relancer').length:pb.k==='avis'?C.filter(c=>['fidele','vip'].includes(seg(c))).length:s.n,v=pb.v||{};const tx={stock:`${biz()} : cette semaine, ${v.p0} à ${v.p2} jusqu'à ${v.p3}, dans la limite des stocks. Passez vite ! STOP au [numéro]`,creux:`${biz()} : ce ${v.p0}, profitez de ${v.p1}. On vous attend ! STOP au [numéro]`,retour:`${biz()} : ça fait longtemps ! Pour votre retour, ${v.p1}. À très vite. STOP au [numéro]`,fete:`Bonjour,\n\nPour ${v.p0}, pensez-y dès maintenant : ${v.p1}.\n\nÀ très vite chez ${biz()}.`,nouveau:`Bonjour,\n\nDu nouveau chez ${biz()} : ${v.p0}.\n\nPassez nous voir ou répondez à ce message pour en savoir plus.`,avis:`${biz()} : merci pour votre fidélité ! Votre avis compte beaucoup pour nous : [lien Google]. STOP au [numéro]`}[pb.k];return{reponse:`Voici la campagne « ${pb.titre} » pour ${T} clients. Chaque client recevra la version écrite pour son profil, au meilleur moment pour lui.`,campagne:{titre:pb.titre,canal:pb.canal,cible:(pb.k==='retour'?'Clients à relancer':pb.k==='avis'?'Clients fidèles et VIP':'Tous les contacts')+` (${T})`,objet:pb.canal==='Mail'?pb.titre:'',texte:tx,jour:'Envoi étalé sur la semaine, au meilleur jour de chacun',pourquoi:'Mode démonstration : dans l’app Claude, l’agent rédige une vraie campagne adaptée à votre activité.'},idees:['Rends le message plus court','Fais aussi une version mail']}}if(/r[ée]cup[ée]r|collect|fichier|emails? de mes|contacts?/i.test(q)&&!/campagne/i.test(q))return{reponse:'Voici mes idées pour votre métier :\n\n'+COL[NK].map(([t,d])=>'• '+t+' : '+d).join('\n')+'\n\nVous pouvez créer le QR code correspondant dans l’écran Collecte.',campagne:null,idees:['Fais un message pour que mes clients sans date me la donnent']};const sms=/sms/i.test(q),wa=/whatsapp/i.test(q),canal=sms?'SMS':wa?'WhatsApp':'Mail';const m=q.match(/trop d[e’'] ?([a-zà-ÿ\- ]+?)(?:,| fais| pour| à |$)/i);const prod=m?m[1].trim():null;const s=stats();
+ const txt=prod?(canal==='Mail'?`Bonjour,\n\nCette semaine chez ${biz()}, les ${prod} sont à l'honneur : [-20 %] jusqu'à dimanche, dans la limite des stocks.\n\nPassez nous voir ou répondez à ce message pour en réserver.\n\nÀ très vite.`:`${biz()} : cette semaine, ${prod} à [-20 %] jusqu'à dimanche, dans la limite des stocks. Passez vite ! STOP au [numéro]`):(canal==='Mail'?`Bonjour,\n\n[Votre annonce]\n\nÀ très vite chez ${biz()}.`:`${biz()} : [votre annonce]. STOP au [numéro]`);
+ return{reponse:prod?`Bonne idée, écouler les ${prod} rapidement. Voici une campagne ${canal} pour vos ${s.n} contacts. Complétez la remise entre crochets. Chaque client recevra la version de son profil, au meilleur jour de la semaine pour lui.`:`Voici une base de campagne ${canal}. Dites-m'en un peu plus (quel produit, quelle offre, quelle date) et je l'affine.`,campagne:{titre:prod?`Opération ${prod}`:'Nouvelle campagne',canal,cible:`Tous les contacts (${s.n})`,objet:canal==='Mail'?(prod?`Les ${prod} à l'honneur cette semaine`:'Du nouveau chez '+biz()):'',texte:txt,jour:'Envoi étalé sur 7 jours, au meilleur jour de chacun',pourquoi:'Mode démonstration : dans l’app Claude, l’agent rédige une vraie réponse adaptée à votre activité.'},idees:['Fais aussi une version mail','Rends le message plus court']}};
+const ask=async (q,pb)=>{q=(q||'').trim();if(!q||busy)return;goto('agent');busy=true;$('askB').disabled=true;$('askT').value='';
+ H.push({role:'user',text:q});H.push({role:'ai',wait:true});renderMsgs();
+ let r;
+ if(sample){try{const hist=H.filter(m=>!m.wait).slice(-9).map(m=>(m.role==='user'?'Professionnel : ':'Agent : ')+m.text+(m.camp!=null?'\n[Campagne proposée : '+JSON.stringify(CAMPS[m.camp])+']':'')).join('\n\n');
+  r=await sample.json(`${ctx()}\n\nConversation jusqu'ici :\n${hist}\n\nRéponds au dernier message du professionnel. Réponds uniquement en JSON : {"reponse":"texte court pour le professionnel","campagne":null ou {"titre":"…","canal":"SMS, Mail ou WhatsApp","cible":"qui reçoit, avec le nombre","objet":"objet si mail, sinon vide","texte":"le message de base destiné aux clients","jour":"quand l'envoyer","pourquoi":"une phrase qui explique le choix"},"idees":["2 ou 3 suites possibles, formulées comme des demandes du professionnel"]}`,{modelTier:'default'})}
+  catch(e){r=fallback2(q,pb);if(e?.code==='rate_limited')r.reponse='Limite atteinte pour le moment. Voici une version de démonstration.\n\n'+r.reponse}}
+ else r=fallback2(q,pb);
+ H.pop();const m={role:'ai',text:String(r?.reponse||'Voici ma proposition.'),idees:Array.isArray(r?.idees)?r.idees.slice(0,3).map(String):[]};
+ if(r?.campagne&&r.campagne.texte){CAMPS.push(r.campagne);m.camp=CAMPS.length-1}
+ H.push(m);busy=false;$('askB').disabled=false;renderMsgs()};
+$('askF').addEventListener('submit',e=>{e.preventDefault();ask($('askT').value)});
+$('askT').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask($('askT').value)}});
+const initAgent=()=>{$('act').value=getAct();$('act2').value=getAct();renderChips();renderIdeas();greet();$('agMode').textContent=sample?'':'Mode démonstration : ouvrez Onze dans l’app Claude pour que l’agent rédige de vraies réponses.'};
+setTimeout(()=>{if(sample)$('agMode').textContent=''},3000);
+
+/* collecte */
+const FT={
+ avis:['Avis','Votre avis compte !','Un petit cadeau après votre avis'],
+ fid:['Fidélité','Votre carte de fidélité, sans papier','Le 10e achat offert'],
+ jeu:['Jeu concours','Tentez de gagner chaque mois','Un lot à gagner chaque mois'],
+ anniv:['Anniversaire','Une surprise pour votre anniversaire','Un cadeau le jour J'],
+ guide:['Guide offert','Recevez notre guide gratuit','Un guide pratique offert']
+};
+const COL={
+ boutique:[['Pop-up de bienvenue','Sur votre site : email + date d’anniversaire contre -10 % sur la première commande.','anniv','Demandez la date à part : « pour votre cadeau d’anniversaire ».'],['Carte dans le colis','Un QR code glissé dans chaque colis : « Donnez votre avis, recevez -15 % ».','avis','Les clients satisfaits sont les plus faciles à fidéliser.'],['Jeu concours mensuel','Un coffret à gagner chaque mois, partagé sur Instagram.','jeu','Ajoutez un règlement simple et sans obligation d’achat.'],['Au marché ou en salon','Un chevalet avec QR code sur votre stand.','fid','Proposez la carte de fidélité sans papier.']],
+ artisan:[['QR code sur le devis','« Suivez votre projet et recevez nos conseils d’entretien. »','guide','Le devis est lu attentivement : c’est le meilleur endroit.'],['Fin de chantier','Un formulaire de satisfaction le jour de la réception des travaux.','avis','Un client content donne aussi souvent un avis en ligne.'],['Parrainage','« Recommandez-nous à un proche » avec un geste à la clé.','fid','Les recommandations sont le premier canal des artisans.'],['Salon et camionnette','Un QR code sur votre stand ou votre véhicule : guide gratuit à télécharger.','guide','Exemple : « 5 erreurs à éviter pour sa cuisine ».']],
+ beaute:[['Carte de fidélité sans papier','Un QR code en caisse : le 10e soin offert.','fid','Remplace la carte tamponnée que tout le monde perd.'],['Avis après le soin','Un formulaire envoyé ou affiché après le rendez-vous.','avis','Posez une seule question : la note sur 5.'],['Cadeau d’anniversaire','« Un soin offert pendant le mois de votre anniversaire. »','anniv','Idéal pour remplir les jours calmes.'],['Réservation en ligne','Connectez votre agenda : chaque réservation ajoute un contact.','anniv','Voir l’écran Connexions.']],
+ immo:[['Estimation gratuite','Un formulaire d’estimation sur votre site et vos réseaux.','guide','La demande la plus fréquente des propriétaires.'],['QR code sur les panneaux','Sur chaque panneau « À vendre » : « Recevez les biens similaires ».','guide','Les passants intéressés deviennent des contacts.'],['Alerte nouveaux biens','« Soyez prévenu en premier » sur votre vitrine.','guide','Demandez le type de bien recherché.'],['Après une visite','Un formulaire d’avis sur la visite.','avis','Utile aussi pour le vendeur.']],
+ coach:[['Guide gratuit','« 5 exercices anti-stress » à télécharger contre un email.','guide','Le contenu offert doit être vraiment utile.'],['Questionnaire bilan','Un mini-bilan en ligne avant la première séance.','avis','Il vous aide aussi à préparer la séance.'],['Atelier découverte','Inscription par QR code sur vos affiches et flyers.','jeu','Une place offerte par tirage au sort.'],['Suivi après séance','Un formulaire de ressenti après chaque séance.','avis','Montre que vous suivez vos clients.']],
+ gite:[['Livret d’accueil digital','Un QR code dans la chambre : livret, bonnes adresses, wifi.','guide','Le voyageur laisse son email pour y accéder.'],['Avis de séjour','Un formulaire au départ, avec une offre pour revenir.','avis','Proposez -10 % sur le prochain séjour.'],['Jeu concours','Une nuit à gagner chaque saison.','jeu','Parfait pour remplir la basse saison.'],['Anniversaire','« Fêtez votre anniversaire chez nous » avec un cadeau.','anniv','Les séjours d’anniversaire se réservent tôt.']],
+ quartier:[['Carte de fidélité sans papier','Un QR code en caisse : le 10e achat offert.','fid','Le réflexe le plus simple pour un commerce de quartier.'],['Jeu concours du mois','« Un bouquet à gagner chaque mois » affiché en vitrine.','jeu','Ajoutez un règlement simple et sans obligation d’achat.'],['Avis satisfaction','Un QR code sur le comptoir : « Votre avis en 10 secondes ».','avis','Offrez un petit geste au prochain passage.'],['Ticket par email','« Recevez votre ticket par email » au moment de payer.','fid','Pratique pour le client, utile pour vous.']]
+};
+let FK='avis';
+const qrDraw=url=>{const el=$('qr');el.innerHTML='';if(window.QRCode){try{new QRCode(el,{text:url,width:136,height:136,colorDark:'#16123A',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}catch(e){el.textContent='QR'}}else el.innerHTML='<div style="width:136px;height:136px;display:grid;place-items:center;color:#16123A;font-size:13px">QR code</div>'};
+const slug=x=>x.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const renderPoster=()=>{const url=`https://onze.app/f/${slug(biz())}/${FK}`;$('pBiz').textContent=biz();$('pHook').textContent=$('colHook').value;$('pGift').textContent=$('colGift').value?('À la clé : '+$('colGift').value):'';$('pUrl').textContent=url;qrDraw(url)};
+const renderMF=()=>{const t=FT[FK];
+ $('mf').innerHTML=`<h4>${esc($('colHook').value)}</h4><p>${esc(biz())}${$('colGift').value?' · '+esc($('colGift').value):''}</p>`+
+ (FK==='avis'?`<label>Votre note</label><div class="stars" id="mfS">${[1,2,3,4,5].map(n=>`<button type="button" data-st="${n}" aria-pressed="false">${n}</button>`).join('')}</div>`:'')+
+ (FK==='guide'?`<label for="mfT">Ce qui vous intéresse</label><select id="mfT"><option>Conseils pratiques</option><option>Nouveautés</option><option>Offres</option></select>`:'')+
+ `<label for="mfN">Prénom</label><input id="mfN" required autocomplete="given-name"><label for="mfE">Email</label><input id="mfE" type="email" required autocomplete="email"><label for="mfD">Date d'anniversaire (facultatif)</label><input id="mfD" type="date">
+ <label style="display:flex;gap:8px;align-items:flex-start;margin-top:12px"><input type="checkbox" id="mfC" style="width:auto;margin-top:3px"> J'accepte de recevoir les offres de ${esc(biz())}.</label>
+ <button class="btn" type="submit">${FK==='jeu'?'Je participe':FK==='fid'?'Créer ma carte':FK==='guide'?'Recevoir le guide':'Envoyer'}</button>
+ <small>Votre date d'anniversaire sert à vous offrir une attention et à personnaliser nos messages. ${FK==='jeu'?'Jeu sans obligation d’achat, règlement en boutique. ':''}Désinscription en un clic.</small><div id="mfOk"></div>`};
+const renderCollecte=()=>{$('colNiche').textContent=NI[NK].l.toLowerCase();
+ $('colIdeas').innerHTML=COL[NK].map(([t,d,k,tip])=>`<div class="card idc"><span class="kind">${esc(FT[k][0])}</span><h3>${esc(t)}</h3><p>${esc(d)}</p><div class="tip">${esc(tip)}</div><button class="btn ghost use" data-ft="${k}" data-hook="${esc(t)}">Créer ce QR code</button></div>`).join('');
+ $('colTypes').innerHTML=Object.entries(FT).map(([k,v])=>`<button type="button" data-ft="${k}" aria-pressed="${k===FK}">${v[0]}</button>`).join('')};
+const setFT=(k,reset=true)=>{FK=k;if(reset){$('colHook').value=FT[k][1];$('colGift').value=FT[k][2]}renderCollecte();renderPoster();renderMF()};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(!b)return;setFT(b.dataset.ft);if(b.classList.contains('use'))$('colTypes').scrollIntoView({behavior:'smooth',block:'center'})});
+['colHook','colGift'].forEach(i=>$(i).addEventListener('input',()=>{renderPoster();renderMF()}));
+$('mf').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;document.querySelectorAll('#mfS button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.st<=+b.dataset.st))});
+$('mf').addEventListener('submit',e=>{e.preventDefault();const n=$('mfN').value.trim(),em=$('mfE').value.trim(),d=$('mfD').value;if(!n||!em)return;
+ const opt=$('mfC').checked;C.unshift({n,e:em,d,a:1,l:0,p:0});save();renderAll();
+ $('mfOk').innerHTML=`<div class="ok">Merci ${esc(n)} !</div><small>Côté commerçant : contact ajouté${d?', profil '+num(d)+' calculé':''}${opt?', accord pour les offres reçu':', sans accord pour les offres (pas de campagnes marketing)'}.</small>`;
+ ['mfN','mfE','mfD'].forEach(i=>$(i).value='');$('mfC').checked=false});
+
+/* objectifs */
+const PBX={boutique:['bougies Bois fumé','30 bougies','-20 %'],artisan:['créneaux de pose','4 créneaux','devis offert'],beaute:['soins Kobido','6 créneaux','-15 %'],immo:['estimations','10 rendez-vous','estimation offerte'],coach:['places d’atelier','5 places','-20 %'],gite:['nuits en mars','8 nuits','-15 %'],quartier:['hortensias','40 pots','-20 %']};
+const PB=[
+ ['stock','Écouler un stock','Des invendus, une fin de série, un produit fragile ? On prévient vos clients tout de suite.','Moins de pertes',[['Produit','p0'],['Quantité','p1'],['Offre','p2'],['Jusqu’à quand','p3','dimanche']],'SMS',v=>`J'ai trop ${/^[aeiouyhéèêà]/i.test(v.p0)?'d’':'de '}${v.p0} (${v.p1}). Fais-moi une campagne SMS pour mes clients avec l'offre ${v.p2} jusqu'à ${v.p3}.`],
+ ['creux','Remplir un jour calme','Un jour toujours vide ? Une offre ciblée pour le remplir.','Plus de passages',[['Quel jour','p0','mardi'],['Offre','p1','-15 %']],'SMS',v=>`Mes ${v.p0}s sont trop calmes. Fais une campagne SMS avec l'offre ${v.p1} valable le ${v.p0}.`],
+ ['retour','Faire revenir les absents','Les clients pas vus depuis longtemps reçoivent un petit mot et une raison de revenir.','Clients retrouvés',[['Absents depuis','p0','2 mois'],['Petit cadeau','p1','-10 % sur le prochain achat']],'SMS',v=>`Fais revenir mes clients que je n'ai pas vus depuis ${v.p0}, avec ${v.p1}. Cible les clients à relancer.`],
+ ['fete','Préparer un temps fort','Noël, fête des mères, Saint-Valentin… La campagne est prête à l’avance.','Ventes de saison',[['Temps fort','p0','la fête des mères'],['Offre ou idée','p1','les commandes à l’avance']],'Mail',v=>`Prépare une campagne pour ${v.p0} : ${v.p1}.`],
+ ['nouveau','Annoncer une nouveauté','Un nouveau produit, un nouveau service, de nouveaux horaires.','Curiosité',[['La nouveauté','p0','']],'Mail',v=>`Annonce cette nouveauté à mes clients : ${v.p0}.`],
+ ['avis','Obtenir des avis Google','Les clients contents laissent un avis : plus de visibilité sur Google Maps.','Visibilité locale',[],'SMS',v=>`Fais une campagne SMS pour demander un avis Google à mes clients fidèles et VIP.`]
+];
+let PBK=null;
+const AP=[['anniv','Anniversaire','Un message et un petit cadeau le jour de l’anniversaire de chaque client.',true],['bienv','Bienvenue','Un remerciement après le premier achat, pour donner envie de revenir.',true],['absent','Client absent','Une relance automatique après 60 jours sans visite.',false],['avisauto','Demande d’avis','Une demande d’avis Google trois jours après un achat.',false],['fidauto','Carte de fidélité','Un rappel quand le client approche de sa récompense.',false]];
+let APS={};try{APS=JSON.parse(localStorage.getItem('onze_ap')||'{}')||{}}catch(e){}
+const renderPB=()=>{const ex=PBX[NK];
+ $('pbs').innerHTML=PB.map(([k,t,d,g,f,canal])=>`<div class="card pb ${PBK===k?'on':''}"><span class="gain">${esc(g)} · ${canal}</span><h3>${esc(t)}</h3><p class="muted" style="margin:0">${esc(d)}</p>${PBK===k?`<form class="pbf" data-pbf="${k}">${f.map(([l,id,def],i)=>`<label>${esc(l)}<input class="field" name="${id}" value="${esc(def!=null?def:(k==='stock'?ex[i]:''))}" ${k==='nouveau'?'placeholder="Ex. : nos bouquets de mariage sur commande"':''}></label>`).join('')}<button class="btn" type="submit">Préparer la campagne</button></form>`:`<button class="btn ghost" data-pb="${k}" style="align-self:flex-start;margin-top:auto">Choisir</button>`}</div>`).join('');
+ $('ap').innerHTML=AP.map(([k,t,d,def])=>{const on=k in APS?APS[k]:def;return `<div class="apr"><button class="sw" role="switch" aria-checked="${on}" aria-label="${esc(t)}" data-ap="${k}"></button><div><b>${esc(t)}</b><span class="muted">${esc(d)}</span></div></div>`}).join('')};
+$('pbs').addEventListener('click',e=>{const b=e.target.closest('[data-pb]');if(b){PBK=b.dataset.pb;renderPB()}});
+$('pbs').addEventListener('submit',e=>{e.preventDefault();const f=e.target,k=f.dataset.pbf,p=PB.find(x=>x[0]===k);const v={};new FormData(f).forEach((x,n)=>v[n]=String(x).trim()||'[à préciser]');ask(p[6](v),{k,canal:p[5],titre:p[1],v})});
+$('ap').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b)return;const on=b.getAttribute('aria-checked')!=='true';APS[b.dataset.ap]=on;try{localStorage.setItem('onze_ap',JSON.stringify(APS))}catch(x){};b.setAttribute('aria-checked',on)});
+
+/* boutique */
+const SH=[['shopify','Shopify','#95bf47'],['wix','Wix','#ffd23f'],['woo','WooCommerce','#b48ae6'],['presta','PrestaShop','#f78ca2'],['etsy','Etsy','#f5a05a'],['planity','Planity (rendez-vous)','#ffb3c1'],['gcal','Google Agenda','#9ec5ff'],['caisse','Logiciel de caisse','#8fd3e8']];
+let conn={};try{conn=JSON.parse(localStorage.getItem('onze_s')||'{}')||{}}catch(e){}
+const newC=[['Alice Garnier','alice.g@exemple.fr','1994-06-12'],['Nicolas Chevalier','nico.c@exemple.fr','1986-12-31'],['Sarah Benali','sarah.b@exemple.fr','1992-02-25'],['Victor Dupuis','victor.d@exemple.fr',''],['Laura Roux','laura.r@exemple.fr','1989-09-03'],['Adam Perrin','adam.p@exemple.fr','1997-04-19']];
+const renderShop=()=>{
+ $('shops').innerHTML=SH.map(([id,n,c])=>`<div class="card shop"><div class="top"><div class="ico" style="background:${c}">${n[0]}</div><div><h3>${n}</h3>${conn[id]?`<div class="on">Connectée · ${esc(conn[id])}</div>`:'<div class="muted">Non connectée</div>'}</div></div>${conn[id]?`<button class="btn ghost" data-off="${id}">Déconnecter</button>`:`<button class="btn" data-on="${id}">Connecter</button>`}</div>`).join('');
+ const any=Object.keys(conn).length;$('liveBox').hidden=!any;
+ if(any)$('live').innerHTML=C.slice(0,4).map((c,i)=>`<div><b>${esc(c.n)}</b> · commande il y a ${[2,14,38,61][i]} min · ${c.d?'date d’anniversaire reçue':'sans date'}</div>`).join('');
+};
+let cur=null;
+$('shops').addEventListener('click',e=>{
+ const on=e.target.dataset.on,off=e.target.dataset.off;
+ if(off){delete conn[off];try{localStorage.setItem('onze_s',JSON.stringify(conn))}catch(x){};renderShop();return}
+ if(!on)return;cur=on;
+ $('dT').textContent='Connecter '+SH.find(s=>s[0]===on)[1];$('dStep1').hidden=false;$('dStep2').hidden=true;$('dOk').hidden=true;$('dUrl').value='';$('dBar').style.width='0';
+ $('dlg').showModal();
+});
+$('dNo').onclick=()=>$('dlg').close();
+$('dGo').onclick=()=>{
+ const url=$('dUrl').value.trim()||'ma-boutique.fr';
+ $('dStep1').hidden=true;$('dStep2').hidden=false;
+ const add=newC.filter(([,e])=>!C.some(c=>c.e===e));let i=0;
+ const tick=()=>{
+  if(i<add.length){const[n,e,d]=add[i++];C.push({n,e,d});$('dMsg').textContent=`Import de vos clients… ${i} sur ${add.length}`;$('dBar').style.width=(i/add.length*100)+'%';setTimeout(tick,350)}
+  else{$('dBar').style.width='100%';$('dMsg').textContent=`C'est fait : ${add.length} clients importés, profils calculés. Les prochaines commandes arriveront toutes seules${$('dChk').checked?', avec la case anniversaire au paiement':''}.`;$('dOk').hidden=false;conn[cur]=url;save();try{localStorage.setItem('onze_s',JSON.stringify(conn))}catch(x){};renderAll()}
+ };tick();
+};
+$('dOk').onclick=()=>{$('dlg').close();goto('contacts')};
+
+const tgtOpts=()=>{const v=$('tgt').value;$('tgt').innerHTML=`<option value="">Tous les contacts (${C.length})</option>`+SEGK.map(g=>`<option value="${g}">${SEG[g][0]} (${C.filter(c=>seg(c)===g).length})</option>`).join('');$('tgt').value=v};
+const tgtCount=()=>{const T=tg();$('nAll').textContent=T.length;$('nNo').textContent=T.filter(c=>!c.d).length;if(V.length)renderV()};
+$('tgt').addEventListener('change',tgtCount);
+const renderVM=()=>{document.querySelectorAll('.vm').forEach(el=>{el.innerHTML=`<div class="seg" role="group" aria-label="Affichage des profils"><button type="button" data-vm="num" aria-pressed="${VM==='num'}">Numérologie</button><button type="button" data-vm="style" aria-pressed="${VM==='style'}">Styles de communication</button></div>${VM==='style'?'<p class="hint" style="margin:6px 0 0">Les 12 styles sont calculés à partir de la date de naissance, selon la grille numérologique d’Onze. Seuls les noms changent.</p>':''}`})};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-vm]');if(!b)return;VM=b.dataset.vm;try{localStorage.setItem('onze_v',VM)}catch(x){};fpOpts();renderProf();calc();renderVM();renderAll()});
+const renderAll=()=>{C.forEach(c=>{if(c.a==null)Object.assign(c,beh(c))});renderHist();renderShop();renderIdeas();renderBord();renderC();renderCal();tgtOpts();tgtCount();renderVM()};
+setNiche(NK,false);route();
+}
+</script>
+</body>
+</html>
