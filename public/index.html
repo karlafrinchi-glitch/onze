@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Onze">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Onze</title>
+<title>Onze, démo prête</title>
 <meta name="claude:search" content="Prototype cliquable d'un CRM pour commerçants qui personnalise les newsletters selon la date de naissance de chaque client. Une page de présentation indépendante, et un espace commerçant en quatre onglets : Mes campagnes (objectifs, agent IA, messages, historique), Mes clients (fichier clients et collecte), Résultats et Réglages (configuration de départ). Elle s'ouvre sur une page de présentation, une page qui explique la numérologie avec prudence et décrit les douze profils et les cycles (année, mois et jour personnels) avec un mini-calculateur avec tarifs et questions fréquentes, puis une démo guidée où l'on choisit son métier (boutique, artisan, beauté, immobilier, coach, gîte, commerce). Les profils peuvent s'afficher en vocabulaire numérologique ou en styles de communication, et les contacts sont aussi classés par comportement d'achat. Un écran Collecte propose des idées par métier pour récolter des emails (QR code, carte de fidélité, avis, jeu concours) et génère une affiche avec QR code et le formulaire client. Un onglet Agent IA permet de discuter avec un assistant qui connaît l'activité et propose des campagnes prêtes à envoyer. Après le métier, on coche ses outils (SMS, newsletter, fiches produits, devis, rappels). On y voit un écran pour connecter sa boutique en ligne (Shopify, Wix, WooCommerce), un tableau de bord, une liste de contacts, un éditeur qui réécrit un même mail en douze versions, un formulaire de collecte email et anniversaire et un calendrier d'envois automatiques. Identité violette nuit, lilas et corail avec une page de charte graphique (logo, couleurs, typographies, ton).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -58,6 +58,22 @@ main>section.anim .card{animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;anima
 @keyframes stkIn{from{opacity:0;transform:rotate(-40deg) scale(0)}to{opacity:1;transform:rotate(-8deg) scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
+/* ===== espace déjà configuré ===== */
+main.app>section>.title::before{display:none!important}
+#v-shop .card:has(.steps),#v-shop .fin,#v-niche .lead,#v-shop .lead{display:none}
+#v-outils .sum{position:static!important;box-shadow:none}
+#v-outils .sum .btn{display:none}
+body:not(.allniches) #niches{display:none}
+.cur-note{display:flex;align-items:center;gap:12px;flex-wrap:wrap;color:var(--soft);margin:8px 0 16px}
+.demo{display:inline-flex;align-items:center;gap:8px;font-weight:600;color:var(--ink)!important}
+.demo .av{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#C6F432;color:#16123A;font:400 14px 'Archivo Black',Inter,sans-serif}
+.welcome{display:flex;gap:14px;align-items:flex-start;margin:0 0 22px;background:light-dark(#fff,#1D1A4F)}
+.welcome .wi{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:#3B2CC9;color:#fff;font:400 20px 'Archivo Black',Inter,sans-serif;transform:rotate(-6deg)}
+.welcome h2{margin:0 0 4px;font-size:18px}
+.welcome p{margin:0;color:var(--soft);font-size:15px}
+.welcome .hl{background:#C6F432;color:#16123A;padding:0 5px;border-radius:5px;font-weight:600}
+@media(max-width:700px){body.inapp .demo{display:inline-flex!important;margin-left:auto;font-size:14px}}
+
 /* ===== sous-onglets ===== */
 .subnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 22px;padding:4px 2px 6px;-webkit-overflow-scrolling:touch}
 .subnav::-webkit-scrollbar{display:none}
@@ -72,10 +88,11 @@ main.app>section:not([hidden])~section:not([hidden]){margin-top:44px!important}
 .onze-eq{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;font:600 14px Inter,sans-serif;margin:0 0 12px}
 .onze-eq b{display:inline-block;border-radius:99px;padding:4px 10px;font-weight:600}
 .onze-eq .p11{background:#3B2CC9;color:#fff}.onze-eq .p1{background:#C6F432;color:#16123A}.onze-eq .p12{background:#FF4FA3;color:#16123A}
+.lo{display:inline-block;width:.9em;height:.9em;vertical-align:-.1em;margin-right:.03em;overflow:visible}
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><div class="w"><span>O</span><span>N</span><span>Z</span><span>E</span></div><p>11 profils + 1 version neutre<br>= 12 façons de dire votre message</p></div>
+<div id="splash" aria-hidden="true"><div class="w"><span><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg></span><span>N</span><span>Z</span><span>E</span></div><p>11 profils + 1 version neutre<br>= 12 façons de dire votre message</p></div>
 
 <style>
 header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -109,9 +126,9 @@ nav .ic{display:none}nav .ts{display:none}
 </style>
 <header>
   <div class="bar">
-    <div class="logo" aria-label="Onze">ONZE</div>
+    <div class="logo" aria-label="Onze"><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg>NZE</div>
     <nav id="nav"></nav>
-    <span class="demo" id="demoL">Démo · entreprise fictive</span>
+    <span class="demo" id="demoL"></span>
   </div>
 </header>
 
@@ -123,7 +140,7 @@ main.app>section:not([hidden]){counter-increment:st;scroll-margin-top:80px}
 main.app:not(.tab-reglages)>section>.title::before{display:none}
 main.app>section:not([hidden])~section:not([hidden]){margin-top:56px;padding-top:56px;border-top:1px solid var(--line)}
 main.app>section>.title::before{content:counter(st);display:inline-grid;place-items:center;width:1.25em;height:1.25em;margin-right:.4em;border-radius:50%;background:var(--rose);color:#16123A;font-size:.7em;vertical-align:.12em}
-#v-shop .title::after{content:" (facultatif)";font-size:.45em;color:var(--soft);font-family:Inter,sans-serif;font-weight:400;letter-spacing:0}
+#v-shop .title::after{content:"";font-size:.45em;color:var(--soft);font-family:Inter,sans-serif;font-weight:400;letter-spacing:0}
 .title{font-size:clamp(28px,5.4vw,44px);font-weight:500;letter-spacing:-.03em;line-height:1.08;margin-bottom:10px}
 .lead{color:var(--soft);max-width:62ch;margin:0 0 24px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 1px 2px light-dark(#20123A0d,#0000)}
@@ -221,7 +238,7 @@ td{padding:12px 8px;border-bottom:1px solid var(--line);vertical-align:top}
 <section id="v-contacts" hidden>
   <h1 class="title">Vos clients</h1>
   <p class="lead">Le profil n'est visible que par vous. Il sert à choisir la version de chaque message et le ton à adopter en boutique.</p>
-  <div class="card" style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px;border-color:var(--rose)"><div style="flex:1 1 260px"><b>Vous démarrez sans fichier clients ?</b><div class="muted">Pas de problème : QR code en caisse, carte de fidélité, avis… On vous aide à récolter vos premiers contacts.</div></div><button class="btn" type="button" data-go="collecte">Je construis mon fichier</button></div>
+  <div class="card" style="display:none;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:18px;border-color:var(--rose)"><div style="flex:1 1 260px"><b>Vous démarrez sans fichier clients ?</b><div class="muted">Pas de problème : QR code en caisse, carte de fidélité, avis… On vous aide à récolter vos premiers contacts.</div></div><button class="btn" type="button" data-go="collecte">Je construis mon fichier</button></div>
   <div class="tools">
     <input id="q" type="search" placeholder="Rechercher un nom ou un email" aria-label="Rechercher">
     <select id="fp" aria-label="Filtrer par profil"></select>
@@ -295,6 +312,7 @@ textarea.field{min-height:150px;resize:vertical}
 .sw[aria-checked=true]{background:var(--rose)}.sw[aria-checked=true]::after{left:26px}
 </style>
 <section id="v-objectifs" hidden>
+  <div class="card welcome" id="welcome"></div>
   <h1 class="title">Que voulez-vous faire aujourd'hui ?</h1>
   <p class="lead">Choisissez un objectif, remplissez deux ou trois champs, et l'agent IA prépare la campagne complète : le message, les clients à toucher, le canal et le bon moment.</p>
   <div class="pbs" id="pbs"></div>
@@ -449,11 +467,11 @@ dialog::backdrop{background:#0009}
 
   <div class="card" style="margin-bottom:16px">
     <h2>Le logo</h2>
-    <p class="muted">Le nom seul, en capitales très épaisses (police Archivo Black), sans étiquette. Les stickers penchés restent réservés aux visuels et aux messages. Sur l'icône d'application, le logo tient sur fond bleu roi.</p>
+    <p class="muted">Le nom en capitales très épaisses (police Archivo Black), dont le O devient une bulle de message fuchsia : Onze sert à parler à vos clients. La bulle seule sert d’icône d’application et d’avatar. Sur l'icône d'application, le logo tient sur fond bleu roi.</p>
     <div class="logos">
-      <div class="lg" style="background:#3B2CC9;color:#fff"><span>ONZE</span></div>
-      <div class="lg" style="background:#EEF0FF;color:#16123A;border:2px solid #16123A"><span>ONZE</span></div>
-      <div class="lg" style="background:#16123A;color:#C6F432"><span>ONZE</span></div>
+      <div class="lg" style="background:#3B2CC9;color:#fff"><span><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg>NZE</span></div>
+      <div class="lg" style="background:#EEF0FF;color:#16123A;border:2px solid #16123A"><span><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg>NZE</span></div>
+      <div class="lg" style="background:#16123A;color:#C6F432"><span><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg>NZE</span></div>
     </div>
   </div>
 
@@ -473,7 +491,7 @@ dialog::backdrop{background:#0009}
     <div class="card">
       <h2>Les typographies</h2>
       <p class="muted">Archivo Black pour le logo, les titres et les grands chiffres : épaisse, elle se lit de loin, même en petit sur une pub. Inter pour tout le reste : lisible sur téléphone.</p>
-      <div class="ty1">ONZE ×12</div>
+      <div class="ty1"><svg class="lo" viewBox="0 0 40 40" aria-hidden="true"><path transform="matrix(-1 0 0 1 40 0)" fill="#FF4FA3" fill-rule="evenodd" d="M20 3a17 17 0 1 0 9.6 31l6.4 2.5-2.2-6.3A17 17 0 0 0 20 3zM27.5 20a7.5 7.5 0 1 0-15 0a7.5 7.5 0 1 0 15 0z"/></svg>NZE</div>
       <p class="muted" style="margin:4px 0 14px">Archivo Black · logo, titres, chiffres</p>
       <div class="ty2">Écris une fois. <span style="background:#C6F432;color:#16123A;padding:0 4px;border-radius:4px">Onze fait le reste.</span></div>
       <p class="muted" style="margin:4px 0 0">Inter · textes, boutons, interface (Google Fonts, gratuites)</p>
@@ -552,7 +570,8 @@ dialog::backdrop{background:#0009}
 </section>
 
 <section id="v-niche" hidden>
-  <h1 class="title">Votre métier</h1>
+  <h1 class="title">Mon métier</h1>
+  <p class="cur-note"><span>Votre espace est réglé pour <b id="curNiche"></b></span><button class="btn ghost" type="button" id="chgNiche">Changer de métier</button></p>
   <p class="lead">Onze s'adapte à votre activité : les types de messages, les modèles et les exemples changent selon votre choix.</p>
   <div class="shops" id="niches"></div>
 </section>
@@ -566,8 +585,8 @@ dialog::backdrop{background:#0009}
 .sum .btn{margin-left:auto}
 </style>
 <section id="v-outils" hidden>
-  <h1 class="title">Vos outils</h1>
-  <p class="lead">Cochez seulement ce dont vous avez besoin. Pour le métier <b id="modNiche"></b>, nous avons présélectionné les outils conseillés. Vous payez selon le nombre d'outils.</p>
+  <h1 class="title">Mes outils</h1>
+  <p class="lead">Les outils inclus dans votre abonnement, choisis pour le métier <b id="modNiche"></b>. Cochez ou décochez quand vous voulez : le prix s'ajuste.</p>
   <div class="mods" id="mods"></div>
   <div class="sum"><span id="modSum"></span><button class="btn ghost" type="button" id="modRec">Revenir aux conseillés</button><button class="btn" type="button" data-go="shop">Valider</button></div>
   <p class="muted" style="margin-top:12px">Tarifs indicatifs : 1 à 3 outils 29 €, 4 à 6 outils 49 €, 7 outils et plus 79 € par mois.</p>
@@ -629,7 +648,7 @@ dialog::backdrop{background:#0009}
 </section>
 
 <section id="v-activite" hidden>
-  <h1 class="title">Ce que vous vendez</h1>
+  <h1 class="title">Ce que je vends</h1>
   <p class="lead">Décrivez votre commerce comme à un nouveau vendeur : produits, prix, stock du moment, clientèle, ton. L'agent IA s'en sert pour toutes vos campagnes. Vous pourrez le modifier à tout moment.</p>
   <textarea class="field" id="act2" style="min-height:200px"></textarea>
 </section>
@@ -652,7 +671,7 @@ dialog::backdrop{background:#0009}
 </section>
 
 <section id="v-shop" hidden>
-  <h1 class="title">Connectez votre boutique ou votre caisse</h1>
+  <h1 class="title">Mes connexions</h1>
   <p class="lead">Boutique en ligne, agenda de rendez-vous ou logiciel de caisse : une fois connecté, votre outil envoie tout seul vos clients à Onze. Les anciens tout de suite, les nouveaux à chaque commande ou rendez-vous.</p>
   <div class="card" style="margin-bottom:16px">
     <h2>Comment ça marche</h2>
@@ -811,7 +830,7 @@ const IC={campagnes:'<path d="M4 11v2a1 1 0 0 0 1 1h2l5 4V6L7 10H5a1 1 0 0 0-1 1
 const icon=k=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]}</svg>`;
 
 {const mEl=document.querySelector('main');APP.forEach(id=>mEl.appendChild($('v-'+id)));const sn=document.createElement('div');sn.id='subnav';sn.className='subnav';sn.setAttribute('role','tablist');sn.hidden=true;mEl.prepend(sn)}
-let cfg=false;try{cfg=localStorage.getItem('onze_cfg')==='1'}catch(e){}
+let cfg=true;
 const tabOf=v=>Object.keys(TABS).find(k=>k===v||TABS[k].includes(v));
 let prevTab=null;
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
@@ -852,6 +871,11 @@ try{if('serviceWorker' in navigator&&location.protocol==='https:'&&!/claude/.tes
 $('cfgDone').onclick=()=>{cfg=true;try{localStorage.setItem('onze_cfg','1')}catch(x){};goto('campagnes')};
 const route=()=>{const h=location.hash.slice(1);show(['app','charte','form',...Object.keys(TABS),...APP].includes(h)?h:'app')};
 addEventListener('hashchange',route);
+const renderWelcome=()=>{const h=histSeed(),last=h.find(x=>x.st==='sent'),next=h.find(x=>x.st==='plan'),hr=new Date().getHours();
+ $('welcome').innerHTML=`<div class="wi" aria-hidden="true">${esc(biz()[0])}</div><div><h2>${hr<18?'Bonjour':'Bonsoir'}, bon retour sur Onze</h2><p>Votre dernière campagne, « ${esc(last.t)} », a obtenu <span class="hl">${esc(last.r)}</span>.${next?` Prochain envoi : « ${esc(next.t)} », le ${esc(fmtD(next.d)).replace(/\.$/,'')}.`:''}</p></div>`;
+ $('curNiche').textContent=NI[NK].l};
+$('chgNiche').onclick=()=>{document.body.classList.toggle('allniches');$('chgNiche').textContent=document.body.classList.contains('allniches')?'Fermer':'Changer de métier'};
+document.addEventListener('click',e=>{if(e.target.closest('[data-pick]'))setTimeout(()=>{document.body.classList.remove('allniches');$('chgNiche').textContent='Changer de métier';renderWelcome()},0)});
 {const sp=$('splash');let seen=false;try{seen=sessionStorage.getItem('onze_splash')==='1';sessionStorage.setItem('onze_splash','1')}catch(e){}
  if(seen||RM())sp.remove();else setTimeout(()=>{sp.classList.add('out');setTimeout(()=>sp.remove(),500)},1300)}
 
@@ -1014,7 +1038,7 @@ $('modRec').onclick=()=>{MS=[...NI[NK].r];try{localStorage.setItem('onze_m',JSON
 const setNiche=(k,go)=>{const changed=k!==NK;NK=k;try{localStorage.setItem('onze_n',k)}catch(e){}
  if(!Array.isArray(MS)||(changed&&go))MS=[...NI[k].r];try{localStorage.setItem('onze_m',JSON.stringify(MS))}catch(e){}
  buildMsgs();V=[];$('sent').innerHTML='';$('gstat').textContent='';
- $('demoL').textContent='Démo · '+biz()+' (fictif)';$('modNiche').textContent=NI[k].l;renderNiche();renderMods();renderAll();renderV();initAgent();setFT(FK);PBK=null;renderPB();if(go)goto('activite')};
+ $('demoL').innerHTML=`<span class="av">${esc(biz()[0])}</span>${esc(biz())}`;$('modNiche').textContent=NI[k].l;renderNiche();renderMods();renderAll();renderV();initAgent();setFT(FK);PBK=null;renderPB();if(go)goto('activite')};
 $('mtype').addEventListener('change',e=>fillMsg(e.target.selectedIndex));
 const renderNiche=()=>{$('niches').innerHTML=Object.entries(NI).map(([k,n])=>`<div class="card shop"><div class="top"><div class="ico" style="background:${n.c}">${esc(n.l[0])}</div><div><h3>${esc(n.l)}</h3><div class="muted">${esc(n.d)}</div></div></div><div class="muted">Messages : ${n.m.map(m=>esc(m[0])).join(', ')}</div>${k===NK?`<button class="btn ghost" data-pick="${k}">Choisi · continuer</button>`:`<button class="btn" data-pick="${k}">Choisir</button>`}</div>`).join('')};
 $('niches').addEventListener('click',e=>{const k=e.target.dataset.pick;if(k)setNiche(k,true)});
@@ -1154,7 +1178,7 @@ $('ap').addEventListener('click',e=>{const b=e.target.closest('[data-ap]');if(!b
 
 /* boutique */
 const SH=[['shopify','Shopify','#95bf47'],['wix','Wix','#ffd23f'],['woo','WooCommerce','#b48ae6'],['presta','PrestaShop','#f78ca2'],['etsy','Etsy','#f5a05a'],['planity','Planity (rendez-vous)','#ffb3c1'],['gcal','Google Agenda','#9ec5ff'],['caisse','Logiciel de caisse','#8fd3e8']];
-let conn={};try{conn=JSON.parse(localStorage.getItem('onze_s')||'{}')||{}}catch(e){}
+let conn={shopify:'atelier-lueur.myshopify.com',gcal:'Agenda de l’atelier'};try{const x=JSON.parse(localStorage.getItem('onze_demo_s')||'null');if(x)conn=x}catch(e){}
 const newC=[['Alice Garnier','alice.g@exemple.fr','1994-06-12'],['Nicolas Chevalier','nico.c@exemple.fr','1986-12-31'],['Sarah Benali','sarah.b@exemple.fr','1992-02-25'],['Victor Dupuis','victor.d@exemple.fr',''],['Laura Roux','laura.r@exemple.fr','1989-09-03'],['Adam Perrin','adam.p@exemple.fr','1997-04-19']];
 const renderShop=()=>{
  $('shops').innerHTML=SH.map(([id,n,c])=>`<div class="card shop"><div class="top"><div class="ico" style="background:${c}">${n[0]}</div><div><h3>${n}</h3>${conn[id]?`<div class="on">Connectée · ${esc(conn[id])}</div>`:'<div class="muted">Non connectée</div>'}</div></div>${conn[id]?`<button class="btn ghost" data-off="${id}">Déconnecter</button>`:`<button class="btn" data-on="${id}">Connecter</button>`}</div>`).join('');
@@ -1164,7 +1188,7 @@ const renderShop=()=>{
 let cur=null;
 $('shops').addEventListener('click',e=>{
  const on=e.target.dataset.on,off=e.target.dataset.off;
- if(off){delete conn[off];try{localStorage.setItem('onze_s',JSON.stringify(conn))}catch(x){};renderShop();return}
+ if(off){delete conn[off];try{localStorage.setItem('onze_demo_s',JSON.stringify(conn))}catch(x){};renderShop();return}
  if(!on)return;cur=on;
  $('dT').textContent='Connecter '+SH.find(s=>s[0]===on)[1];$('dStep1').hidden=false;$('dStep2').hidden=true;$('dOk').hidden=true;$('dUrl').value='';$('dBar').style.width='0';
  $('dlg').showModal();
@@ -1176,7 +1200,7 @@ $('dGo').onclick=()=>{
  const add=newC.filter(([,e])=>!C.some(c=>c.e===e));let i=0;
  const tick=()=>{
   if(i<add.length){const[n,e,d]=add[i++];C.push({n,e,d});$('dMsg').textContent=`Import de vos clients… ${i} sur ${add.length}`;$('dBar').style.width=(i/add.length*100)+'%';setTimeout(tick,350)}
-  else{$('dBar').style.width='100%';$('dMsg').textContent=`C'est fait : ${add.length} clients importés, profils calculés. Les prochaines commandes arriveront toutes seules${$('dChk').checked?', avec la case anniversaire au paiement':''}.`;$('dOk').hidden=false;conn[cur]=url;save();try{localStorage.setItem('onze_s',JSON.stringify(conn))}catch(x){};renderAll()}
+  else{$('dBar').style.width='100%';$('dMsg').textContent=`C'est fait : ${add.length} clients importés, profils calculés. Les prochaines commandes arriveront toutes seules${$('dChk').checked?', avec la case anniversaire au paiement':''}.`;$('dOk').hidden=false;conn[cur]=url;save();try{localStorage.setItem('onze_demo_s',JSON.stringify(conn))}catch(x){};renderAll()}
  };tick();
 };
 $('dOk').onclick=()=>{$('dlg').close();goto('contacts')};
@@ -1187,7 +1211,7 @@ $('tgt').addEventListener('change',tgtCount);
 const renderVM=()=>{document.querySelectorAll('.vm').forEach(el=>{el.innerHTML=`<div class="seg" role="group" aria-label="Affichage des profils"><button type="button" data-vm="num" aria-pressed="${VM==='num'}">Numérologie</button><button type="button" data-vm="style" aria-pressed="${VM==='style'}">Styles de communication</button></div>${VM==='style'?'<p class="hint" style="margin:6px 0 0">Les 12 styles sont calculés à partir de la date de naissance, selon la grille numérologique d’Onze. Seuls les noms changent.</p>':''}`})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-vm]');if(!b)return;VM=b.dataset.vm;try{localStorage.setItem('onze_v',VM)}catch(x){};fpOpts();renderProf();calc();renderVM();renderAll()});
 const renderAll=()=>{C.forEach(c=>{if(c.a==null)Object.assign(c,beh(c))});renderHist();renderShop();renderIdeas();renderBord();renderC();renderCal();tgtOpts();tgtCount();renderVM()};
-setNiche(NK,false);route();
+setNiche(NK,false);renderWelcome();route();
 }
 </script>
 </body>
